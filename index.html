@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 12.0</div>
+  <div id="ver">시제품 12.1</div>
 </section>
 
 <style>
@@ -627,7 +627,7 @@ liza|엘리자베스|sky|보조|holy|#e8b84a|long crown staff|b3:여왕의은혜
 atris|아트리스|sky|공격|elec|#5a6ab8|bob wings bow|a22:깃털바람
 hinoa|히노아|garden|치유|flower|#f2a0b8|bob rose staff|h50:디저트파티
 roa|로아|garden|보조|flower|#6aa85a|long rose staff|c25:장미가시
-muhi|무희|garden|공격|flower|#3a1f33|long rose fan|a24:꽃보라
+muhi|사쿠라|garden|공격|flower|#3a1f33|long rose fan|a24:꽃보라
 hari|하리뭉|sansu|공격|elec|#66768f|dragon|a44:천둥비
 baem|뱀뱀이|sansu|보조|earth|#d6ab45|snake|z40:똬리감기
 miho|미호롱|sansu|공격|elec|#f3f5fb|tiger|n18x3:번개발톱
@@ -1696,7 +1696,7 @@ const JGRP={b:['푸른십자회','hp',100,15,['#123a86','#2f78dc','#8fd0ff','#e8
   ddes:['d','쿠르아의 절망','rev',10,'부활할 때 체력을 10% 더 가지고 일어난다.','M4 21c0-6 3-8 8-8s8 2 8 8M12 2v8M8.500 5.500h7M3 12c2-3 4-3 5-2M21 12c-2-3-4-3-5-2'],
   gcou:['g','히노아의 용기','eff',20,'기본 공격에 20% 확률로 효과가 붙는다. 둔화·화상·출혈 가운데 하나를 한 턴 동안 건다.','M4 11h16v9H4zM4 11c1.300 2.500 2.700 2.500 4 0 1.300 2.500 2.700 2.500 4 0 1.300 2.500 2.700 2.500 4 0 1.300 2.500 2.700 2.500 4 0M12 11V6M12 2.500c1.500 1.500 1.500 3 0 3.500-1.500-.5-1.500-2 0-3.500'],
   gsup:['g','로아의 지원','awn',15,'각성 게이지를 가득 채우는 데 필요한 양이 15% 줄어든다.','M12 22v-9M12 19c-4 0-6-2-6.500-5 3.500-.3 6 1.500 6.500 5M12 12a4.500 4.500 0 1 1 0-9 4.500 4.500 0 0 1 0 9M12 5.500a2 2 0 1 0 0 4'],
-  glea:['g','무희의 인도','hpx',15,'최대 체력이 15% 오른다.','M12 21 3 9c4-4.500 14-4.500 18 0zM12 21 8 7M12 21l4-14M12 21V5.800'],
+  glea:['g','사쿠라의 인도','hpx',15,'최대 체력이 15% 오른다.','M12 21 3 9c4-4.500 14-4.500 18 0zM12 21 8 7M12 21l4-14M12 21V5.800'],
   gfor:['g','히노아의 용서','fix',20,'고정 피해(화상, 출혈, 무기 추가 피해처럼 방어력을 무시하는 피해)가 20% 오른다.','M12 3 2.500 20h19zM12 9v5.500M12 17v.6']},
  JMAX=3,JLV=5,JCOST=[1,1,2,2,3],JRATE=[90,75,60,45,30],BLKB=50, // 강화 비용(수정화), 성공 확률(%), 막기로 줄어드는 피해(%)
  jws=()=>META.jw??=[],jof=u=>jws().find(q=>q.u==u),jon=c=>jws().filter(q=>q.c==c),jst=(i,l)=>{const g=JGRP[GEMS[i][0]];return[g[1],g[2]+g[3]*l]},
