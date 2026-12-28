@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 9.2</div>
+  <div id="ver">시제품 9.3</div>
 </section>
 
 <style>
@@ -1173,14 +1173,47 @@ let wipe=false;const options=()=>{wipe=false;sheet('옵션',()=>[
   row('기록 불러오기','내보낸 코드를 붙여 넣으면 그 기록으로 이어 한다.','불러오기',()=>saveIn()),
   row('기록 지우기','모험, 성장, 이름을 모두 지운다. 되돌릴 수 없다.',wipe?'정말 지우기':'지우기',()=>{if(!wipe){wipe=true;return redraw()}try{for(const k of['two-crosses-orbin-1',MKEY,NKEY])localStorage.removeItem(k)}catch{}META=M0();heroName='';S=null;mute(false);show('sheet',false);title()},false,wipe?'w':'')])};
 /* ───────── 기록 옮기기 ─────────
-   코드 = 'BPR' + z(압축)|p(그대로) + '.' + 검사값 + '.' + 내용(base64url). 움직임 설정은 기기마다 다르므로 넣지 않는다 */
+   지금 코드 = 'BP' + 글자와 숫자. 아래 packSave가 값마다 필요한 만큼만 비트로 담는다
+   예전 코드(읽기만 한다) = 'BPR' + z(압축)|p(그대로) + '.' + 검사값 + '.' + 내용(base64url). 움직임 설정은 기기마다 다르므로 넣지 않는다 */
 const BKEY='two-crosses-backup',b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
  ub64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),
  chk=t=>{let h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return(h>>>0).toString(36)},
  pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer()),
+
+ /* 번호표: 코드에는 이름 대신 번호가 들어간다. 순서를 바꾸거나 지우면 예전 코드가 깨진다. 새 동료와 아이템은 반드시 맨 뒤에 더한다 */
+ SVC='neige bul mul zzi ttang pung seju agato karuta gaia jakan javer bima dekal karma danian pasri kyrie michael akira miner vista elia elis siren aspa aora babel liza atris hinoa roa muhi hari baem miho toto mang ttoma lumeon agares feitan merian kurua sinus endiba tara pipang jior picher kitif light jurion jekil marta barian entri timitin tara2 reira pargos tau zillian'.split(' '),
+ SVI='sling stick bow bokto wknu bspear broom sclub ssword sknu sspear rock skewer katana sickle ispear dumb nunch mace iknu mkatana cane bhammer dsword gaunt karam mache soulgs demonk mstaff shield scythe daxe angel heaven nova dragon hleaf hwgl htwig hmoss hstraw hmarb hsgl hwood hbar hhard hmask hsun hocto hpois hgas hdrk hbike hblack hhalo hking hdrg hsoul hbld bleaf btwig bmoss bcloth bfoam bstone bplas bweb biron bold btita bfoss bdrk bgold bcop bbld bdsc bking bsoul bdeath bangel bmana jbead jflow jleaf jmoss jstone jstnk jcopr jcros jirng jirnk jogr jogn jtita jslep jglas jjade jchan jgbra jemer jsapp jprin jice jland jfire jthun jking jangl jsoul jfang'.split(' '),
+ A62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',
+ to62=v=>{let t='';for(;v;v/=62n)t=A62[Number(v%62n)]+t;return t},of62=t=>{let v=0n;for(const c of t)v=v*62n+BigInt(A62.indexOf(c));return v},
+ /* 적응형 산술 부호: 자주 나오는 값일수록 짧아진다. enc=담기, 아니면 꺼내기. 같은 순서로 부르면 같은 값이 나온다 */
+ coder=src=>{const P={},enc=src==null;let lo=0n,rg=2**32,sh=0,code=0,pos=0;const next=()=>{let v=0;for(let i=0;i<8;i++)v=v*2+(src[pos++]=='1'?1:0);return v};if(!enc)for(let i=0;i<4;i++)code=code*256+next();
+  const norm=()=>{while(rg<2**24){rg*=256;if(enc){lo<<=8n;sh+=8}else code=code*256+next()}},
+   bit=(k,b)=>{const p=P[k]??1024,m=Math.floor(rg/2048)*p;if(enc?!b:code<m){rg=m;P[k]=p+(2048-p>>4);b=0}else{if(enc)lo+=BigInt(m);else code-=m;rg-=m;P[k]=p-(p>>4);b=1}norm();return b},
+   raw=(n,v=0)=>{let o=0;for(let i=n-1;i>=0;i--){const m=Math.floor(rg/2);let b=enc?Math.floor(v/2**i)%2:code>=m?1:0;if(b){if(enc)lo+=BigInt(m);else code-=m;rg-=m}else rg=m;norm();o=o*2+b}return o},
+   tree=(k,n,v=0)=>{let o=1;for(let i=n-1;i>=0;i--)o=o*2+bit(k+'_'+o,v>>i&1);return o-2**n},
+   num_=(k,v=0)=>{let n=0;const w=enc?(v+1).toString(2).length-1:0;while(bit(k+'n'+n,enc?+(n<w):0))if(++n>50)throw 0;return 2**n+raw(n,enc?v+1-2**n:0)-1},
+   end=()=>{const L=sh+32;let z=0;for(let i=BigInt(L);i>0n;i--){const q=1n<<i,v=(lo+q-1n)/q*q;if(v<lo+BigInt(rg)){lo=v;z=Number(i);break}}return(lo>>BigInt(z)).toString(2).padStart(L-z,'0')};
+  return{enc,bit,raw,tree,num:num_,end}},
+ /* 담기와 꺼내기가 같은 길을 지난다. 경험치는 한 레벨의 1/16 단위로 올림한다 */
+ packSave=(z,n,m)=>{const E=z.enc,o=E?m:{...M0(),own:[],bag:[]},f=(k,v)=>!!z.bit(k,E?+!!v:0);z.raw(2,0);
+  {const L=z.raw(4,E?[...n].length:0),c=E?[...n]:[];let t='';for(let i=0;i<L;i++){const u=E?c[i].codePointAt(0):0,h=f('nh',u>=0xac00&&u<=0xd7a3);t+=String.fromCodePoint(h?0xac00+z.raw(14,u-0xac00):z.raw(17,u))}if(!E)n=t}
+  o.gem=z.num('g',o.gem);o.red=z.num('r',o.red);o.stage=z.raw(6,o.stage);for(const k of['awake','auto','mute','nobgm','noblur'])o[k]=f('f'+k,o[k]);o.speed=1+z.bit('sp',o.speed-1);o.cine=z.num('ci',o.cine||0);o.ev=z.num('ev',o.ev||0);const bs=Object.keys(BSORT);o.bsort=bs[z.num('bs',Math.max(0,bs.indexOf(o.bsort)))];o.mgb=z.num('mg',o.mgb||0);
+  const D=o.duel;for(const k of['t','p','w','l'])D[k]=z.num('du',D[k]||0);D.opp=null;
+  if(f('dy',o.day?.go||o.day?.mg)){const t0=Date.UTC(2026,0,1),d=E?o.day.d.split('-'):0,t=z.num('dd',E?Math.max(0,Math.round((Date.UTC(d[0],d[1]-1,d[2])-t0)/864e5)):0),q=new Date(t0+t*864e5);o.day={d:[q.getUTCFullYear(),q.getUTCMonth()+1,q.getUTCDate()].join('-'),go:z.raw(2,o.day?.go||0),mg:z.raw(2,o.day?.mg||0)}}
+  {const M=o.met||{},N=o.dun||{},a={},b={};for(const i of[14,29,44])if(f('mt',M[i]))a[i]=1;for(let i=0;i<3;i++){const v=z.num('dn',N[i]||0);if(v)b[i]=v}o.met=a;o.dun=b}
+  const NC=z.raw(8,SVC.length),W=['hero','isa'];if(NC>SVC.length)throw 0;
+  const one=c=>{const X=lvMax(c),T=CH[c].top;if(T)o.star[c]=1+z.tree('s'+(T==5),3,E?(o.star[c]||1)-1:0);const ch=c=='hero';if(ch)o.lv[c]=z.raw(7,o.lv[c]||1);else if(f('l1',(o.lv[c]||1)>1))o.lv[c]=f('lm',o.lv[c]==X)?X:z.tree('lv',6,o.lv[c]||0);else o.lv[c]=1;
+   const nd=needXp(o.lv[c]),x=E?Math.min(nd-1,o.xp[c]||0):0;if(f('x'+(o.lv[c]>1),x>0))o.xp[c]=Math.min(nd-1,Math.ceil(nd*(1+z.raw(4,E?Math.min(15,Math.ceil(x*16/nd)-1):0))/16));else o.xp[c]=0;
+   if(T)o.card[c]=z.num('cd',o.card[c]||0);const t=o.st[c]||{},q=o.st[c]={atk:t.atk||0,hp:t.hp||0,def:t.def||0};let p=0;if(f('st',q.atk+q.hp+q.def))for(const k of['atk','hp','def']){if(!f('se'+(p>0),q[k]==p))q[k]=f('sm',q[k]==STMAX)?STMAX:z.tree('sv',5,q[k]);else q[k]=p;p=q[k]}};
+  one('hero');one('isa');for(let i=0;i<NC;i++){const c=SVC[i];if(f('own',o.own.includes(c))){if(!E)o.own.push(c);W.push(c);one(c)}}
+  const wb=W.length.toString(2).length;o.party=[0,1,2,3,4].map(i=>{const v=z.raw(wb,E?W.indexOf(o.party[i])+1:0);return W[v-1]||null});
+  {const g={},wr=u=>E?W.findIndex(c=>Object.values(o.gear[c]||{}).includes(u))+1:0,l=E?o.bag.map(q=>[SVI.indexOf(q.i),q.l||1,wr(q.u)]).filter(q=>q[0]>=0).sort((a,b)=>a[0]-b[0]):[],N=z.num('bn',l.length),B=[];let p=0;for(let j=0;j<N;j++){const q=l[j]||[0,1,0];p+=z.num('bi',q[0]-p);const v=1+z.num('bl',q[1]-1),w=f('bw',q[2])?z.raw(wb,q[2]):0,i=SVI[p];if(!i)throw 0;B.push({u:j+1,i,l:v});if(w)(g[W[w-1]]??={})[ITEMS[i].slot]=j+1}if(!E){o.bag=B;o.gear=g}}
+  return{n,m:o}},
+ saveShort=(n,m)=>{const z=coder();packSave(z,[...n].slice(0,15).join(''),saveClean(m));const t=to62(BigInt('0b1'+z.end()));return'BP'+to62(BigInt(parseInt(chk(t),36)%14776336)+14776336n).slice(-4)+t},
+ readShort=t=>{const q=/BP([0-9A-Za-z]{4})([0-9A-Za-z]+)/.exec(t);if(!q)return null;if(to62(BigInt(parseInt(chk(q[2]),36)%14776336)+14776336n).slice(-4)!=q[1])throw'코드가 중간에 잘렸거나 바뀌었어요. 다시 복사해 주세요.';return packSave(coder(of62(q[2]).toString(2).slice(1)),'',null)},
  saveData=()=>{const{motion,...m}=META;return{n:heroName,m}},
- saveCode=async()=>{let u=new TextEncoder().encode(JSON.stringify(saveData())),k='p';if(self.CompressionStream)try{u=await pipe(u,new CompressionStream('deflate-raw'));k='z'}catch{}const t=b64(u);return`BPR${k}.${chk(t)}.${t}`},
- readCode=async t=>{const q=/BPR([zp])\.([a-z0-9]+)\.([\w-]+)/.exec(t.replace(/\s+/g,''));if(!q)throw'내보낸 코드가 아니에요. BPR로 시작하는 코드를 처음부터 끝까지 붙여 넣어 주세요.';if(chk(q[3])!=q[2])throw'코드가 중간에 잘렸거나 바뀌었어요. 다시 복사해 주세요.';let d;try{let u=ub64(q[3]);if(q[1]=='z'){if(!self.DecompressionStream)throw 0;u=await pipe(u,new DecompressionStream('deflate-raw'))}d=JSON.parse(new TextDecoder().decode(u))}catch{throw'이 브라우저에서는 코드를 풀 수 없어요. 브라우저를 최신으로 바꾼 뒤 다시 해 주세요.'}
+ saveCode=async()=>saveShort(heroName,META),
+ readCode=async t=>{t=t.replace(/\s+/g,'');const q=/BPR([zp])\.([a-z0-9]+)\.([\w-]+)/.exec(t);if(!q){let d;try{d=readShort(t)}catch(e){throw typeof e=='string'?e:'이 게임보다 새 버전에서 만든 코드 같아요. 게임을 새로 고친 뒤 다시 해 주세요.'}if(d)return{n:d.n.replace(/[<>&"]/g,'').trim().slice(0,8),m:saveClean(d.m)};throw'내보낸 코드가 아니에요. BP로 시작하는 코드를 처음부터 끝까지 붙여 넣어 주세요.'}if(chk(q[3])!=q[2])throw'코드가 중간에 잘렸거나 바뀌었어요. 다시 복사해 주세요.';let d;try{let u=ub64(q[3]);if(q[1]=='z'){if(!self.DecompressionStream)throw 0;u=await pipe(u,new DecompressionStream('deflate-raw'))}d=JSON.parse(new TextDecoder().decode(u))}catch{throw'이 브라우저에서는 코드를 풀 수 없어요. 브라우저를 최신으로 바꾼 뒤 다시 해 주세요.'}
   const m=saveClean(d?.m);if(!m)throw'기록이 들어 있지 않은 코드예요.';return{n:String(d.n||'').replace(/[<>&"]/g,'').trim().slice(0,8),m}},
  /* 코드에서 게임이 아는 값만 골라 담는다 */
  saveClean=m=>{if(!m||typeof m!='object'||!Array.isArray(m.own))return null;const O=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},N=(v,a,b)=>Math.max(a,Math.min(b,Math.floor(+v)||0)),big=1e12,o=M0(),mp=(v,f)=>Object.fromEntries(Object.entries(O(v)).filter(([c])=>Object.hasOwn(CH,c)).map(([c,x])=>[c,f(x,c)]));
@@ -1198,7 +1231,7 @@ const BKEY='two-crosses-backup',b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)
   w.append(cbtn('코드 복사',async()=>{let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch{t.focus();t.select();t.setSelectionRange(0,code.length);try{ok=document.execCommand('copy')}catch{}}m.className='cm '+(ok?'ok':'bad');m.textContent=ok?'복사했어요! 옮길 곳의 옵션 → 기록 불러오기에 붙여 넣으세요.':'자동으로 복사하지 못했어요. 코드를 길게 눌러 모두 선택한 뒤 복사해 주세요.'}));
   let top_=false;try{top_=self.top===self}catch{}if(top_)w.append(cbtn('파일로 저장',()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='blue-priests-reverse-save.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'k'));
   sheet('기록 내보내기',()=>[m,t,w,el('p','cm',saveInfo(saveData())),el('p','cm','코드를 가진 사람은 이 기록으로 플레이할 수 있어요. 내보낸 뒤에 더 진행한 내용은 코드에 들어 있지 않아요.')])},
- saveIn=()=>{const t=el('textarea','cx'),m=el('p','cm','내보낸 코드를 붙여 넣으세요.'),w=el('div','cb_'),f=el('input'),go=cbtn('확인하기',()=>look_()),say_=(x,c='')=>{m.className='cm '+c;m.textContent=x};let got=null;t.placeholder='BPR…';t.setAttribute('aria-label','기록 코드 붙여 넣기');
+ saveIn=()=>{const t=el('textarea','cx'),m=el('p','cm','내보낸 코드를 붙여 넣으세요.'),w=el('div','cb_'),f=el('input'),go=cbtn('확인하기',()=>look_()),say_=(x,c='')=>{m.className='cm '+c;m.textContent=x};let got=null;t.placeholder='BP…';t.setAttribute('aria-label','기록 코드 붙여 넣기');
   const reset=()=>{got=null;go.textContent='확인하기';go.className='gb'},look_=async()=>{if(got)return saveApply(got);try{const d=await readCode(t.value);got=d;say_(`${saveInfo(d)}. 이 기록으로 바꿀까요? 지금 기록은 한 번 되돌릴 수 있게 남겨 둬요.`,'ok');go.textContent='이 기록으로 바꾸기';go.className='gb w'}catch(e){reset();say_(typeof e=='string'?e:'코드를 읽지 못했어요. 다시 복사해 주세요.','bad')}};
   t.oninput=()=>{if(got)say_('내보낸 코드를 붙여 넣으세요.');reset()};f.type='file';f.accept='.txt,text/plain';f.hidden=true;f.onchange=async()=>{const q=f.files[0];f.value='';if(!q)return;if(q.size>2e6)return say_('기록 파일이 아니에요.','bad');t.value=(await q.text()).trim();reset();look_()};w.append(go,cbtn('파일에서 고르기',()=>f.click(),'k'),f);
   let bk=null;try{const q=JSON.parse(localStorage.getItem(BKEY)),c=saveClean(q?.m);if(c)bk={n:String(q.n||'').slice(0,8),m:c}}catch{}
@@ -2654,7 +2687,7 @@ let RQ=2;const frame=(t,dt)=>{
   if(mode=='talk'&&anchor){const b=$('bub'),[x,y]=project(anchor[0].x,anchor[1],anchor[0].z),w=b.offsetWidth/2+10,h=b.offsetHeight+16;b.style.transform=`translate(${Math.max(w,Math.min(LW-w,x))-w+10}px,${Math.max(h,Math.min(LH-44,y))-h+4}px)`}};
 
 let last=0,T=0,RT=0,RN=0;const loop=n=>{if(n-last<250&&!CN&&(mode=='battle'||mode=='lobby')){RT+=n-last;if(++RN==90){if(RT/90>30&&RQ>1)RQ=RQ>1.6?1.6:RQ>1.3?1.3:1;RT=RN=0}}const dt=Math.min(.05,(n-last)/1000||0);last=n;T+=dt;step(dt);frame(T,dt);if(!game.stop)requestAnimationFrame(loop)};
-const game=self.game={saveCode,readCode,saveClean,saveOut,saveIn,awGain,openDxd,dxStat,dxMax,pvSkill,baseOf,stSum,vnArt,get CN(){return CN},cine,cload,CTX,CFACE,_f:(t,d)=>frame(t,d),pullOne,rollStar,pkindOf,allChars,openMg,mgSwap,mgMoves,mgRuns,dayLeft,get M3(){return M3},openDun,startDun,DUN,dunPool,get S(){return S},get B(){return B},get mode(){return mode},get META(){return META},useSkill,usable,start,roll,rateOf,priceOf,powOf,dropWpn,flip,openDuel,startDuel,duelScore,TIER,pvOf,newOpp,ipull,iroll,irate,IRATE,teamPow,HARD,FN,cast,stageXp,openMap,openWorld,openBag,openDex,openShop,ITEMS,giveItem,DSG,rigOf,MODEL,get bgm(){return[bgn,!!bgs,ac?.state,bgv?.gain.value]},get ac(){return ac},chHp,powX,atkOf,defOf,itemText,strike,basic,defX,foeOf,POOL,CH,SK};
+const game=self.game={saveShort,saveCode,readCode,saveClean,saveOut,saveIn,awGain,openDxd,dxStat,dxMax,pvSkill,baseOf,stSum,vnArt,get CN(){return CN},cine,cload,CTX,CFACE,_f:(t,d)=>frame(t,d),pullOne,rollStar,pkindOf,allChars,openMg,mgSwap,mgMoves,mgRuns,dayLeft,get M3(){return M3},openDun,startDun,DUN,dunPool,get S(){return S},get B(){return B},get mode(){return mode},get META(){return META},useSkill,usable,start,roll,rateOf,priceOf,powOf,dropWpn,flip,openDuel,startDuel,duelScore,TIER,pvOf,newOpp,ipull,iroll,irate,IRATE,teamPow,HARD,FN,cast,stageXp,openMap,openWorld,openBag,openDex,openShop,ITEMS,giveItem,DSG,rigOf,MODEL,get bgm(){return[bgn,!!bgs,ac?.state,bgv?.gain.value]},get ac(){return ac},chHp,powX,atkOf,defOf,itemText,strike,basic,defX,foeOf,POOL,CH,SK};
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({at:mode=='title'?'':$('lobby').hidden&&$('bag').hidden&&$('dex').hidden&&$('dxd').hidden&&$('shop').hidden&&$('duel').hidden?'map':'lobby',ask:!$('ask').hidden,draft:$('ni').value}));
 const boot=d=>{title();if(heroName&&d?.at)d.at=='map'?openMap():lobby();if(d?.ask){askName(heroName?redraw:lobby,'정하기');$('ni').value=d.draft||'';$('ni').oninput()}requestAnimationFrame(loop)};
 hot?.ready?hot.ready(boot):boot(hot?.data);
