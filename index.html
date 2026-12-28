@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 10.5</div>
+  <div id="ver">시제품 10.6</div>
 </section>
 
 <style>
@@ -1552,7 +1552,7 @@ const pullOne=()=>{const c=roll();return giveCard(c,rollStar(CH[c].top))},giveCa
   if(!has(c)){META.own.push(c);META.star[c]=n;META.lv[c]=1;META.xp[c]=0;return[c,'새 동료!',1,n]}
   const o=starOf(c),up=n>o,all=o+cards(c)+n,over=Math.max(0,all-top),add=n-over-(up?n-o:0);META.star[c]=Math.max(o,n);META.card[c]=Math.min(all,top)-META.star[c];META.gem+=over*EXTRA;
   return[c,up?`${n}성으로 상승!`:add>0?`같은 카드 +${add}`:`푸른 수정 +${over*EXTRA}`,0,n]};
-const pull=n=>{const cost=n>1?MPRICE:PULL;if(META.red<cost)return;META.red-=cost;const got=Array.from({length:n},pullOne);keep();drawShop();gacha(got.map(([c,t,nw,q])=>({t:CH[c].top>4?'g':q>2?'v':'',art:n==1&&ART[c]?pic(`art/${c}_l.jpg`):chPic(c).firstChild,n:chName(c),st:q,s:t,nw})),'pal',()=>{const k=got.filter(g=>g[2]).length;const hi=Math.max(...got.map(g=>g[3]));return[(hi>2?`${hi}성 등장! `:'')+(k?`새 동료 ${k}명`:'같은 동료'),got.some(g=>g[1][0]=='같')?'‘합성’으로 등급을 올린다':k?'동료 편성에서 함께할 수 있다':'']})};
+const pull=n=>{const cost=n>1?MPRICE:PULL;if(META.red<cost)return;META.red-=cost;const got=Array.from({length:n},pullOne);keep();drawShop();gacha(got.map(([c,t,nw,q])=>({t:CH[c].top>4?'g':q>2?'v':'',art:n==1&&ART[c]?pic(`art/${c}_l.jpg`):chPic(c,1).firstChild,n:chName(c),st:q,s:t,nw})),'pal',()=>{const k=got.filter(g=>g[2]).length;const hi=Math.max(...got.map(g=>g[3]));return[(hi>2?`${hi}성 등장! `:'')+(k?`새 동료 ${k}명`:'같은 동료'),got.some(g=>g[1][0]=='같')?'‘합성’으로 등급을 올린다':k?'동료 편성에서 함께할 수 있다':'']})};
 const openShop=()=>{gImg('bg/s3.jpg');gImg('bg/s14.jpg');hideAll();gfx?.stop();show('got',false);show('shop');drawShop()};
 $('sback').onclick=()=>lobby();$('rnd').onclick=()=>openShop();
 /* ───────── 대륙 지도 ───────── */
