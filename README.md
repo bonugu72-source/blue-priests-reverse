@@ -2,7 +2,7 @@
 
 푸른십자회의 이야기를 담은 가로 화면 3D 턴제 모험 RPG입니다. 제작사: BONU WORLD
 
-현재 버전: 시제품 10.2
+현재 버전: 시제품 10.3
 
 플레이: https://bonugu72-source.github.io/blue-priests-reverse/
 
