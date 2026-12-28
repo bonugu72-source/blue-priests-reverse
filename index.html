@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 10.6</div>
+  <div id="ver">시제품 10.7</div>
 </section>
 
 <style>
@@ -724,8 +724,8 @@ const UNIQ={
 for(const k in UNIQ)Object.assign(SK[k],UNIQ[k]);
 for(const[k,t]of[['karma','M'],['feitan','z'],['sinus','b'],['babel','w']])SK[k].i=KIND[t][3];
 /* 소환 확률: 최대 등급별 묶음의 확률(%)을 그 묶음의 동료끼리 똑같이 나눈다 */
-const SRATE={1:60,2:27,3:10,4:3}, // 소환한 동료의 등급 확률(%). 최대 등급이 3성인 동료는 4성 몫까지 3성으로 나온다
- srateOf=(t,n)=>n>t?0:n==t&&t<4?SRATE[3]+SRATE[4]:SRATE[n]||0,rollStar=t=>{let x=Math.random()*100;for(const n of[4,3,2])if((x-=srateOf(t,n))<0)return n;return 1};
+const SRATE={1:60,2:27,3:10,4:3}, // 소환한 동료의 등급 확률(%). 최대 등급이 3성인 동료는 4성 몫까지 3성으로, 스페셜 동료(최대 5성)는 언제나 4성으로 나온다
+ srateOf=(t,n)=>t>4?n==4?100:0:n>t?0:n==t&&t<4?SRATE[3]+SRATE[4]:SRATE[n]||0,rollStar=t=>{let x=Math.random()*100;for(const n of[4,3,2])if((x-=srateOf(t,n))<0)return n;return 1};
 /* 최대 등급이 5성인 소속은 스페셜, 나머지는 일반 */
 const PKIND={sp:'스페셜',no:'일반'},pkindG=g=>(TOPS[g]||5)>4?'sp':'no',pkindOf=c=>CH[c].g?PKIND[pkindG(CH[c].g)]:'';
 const GRATE={3:30,4:48,5:22},rateOf=c=>GRATE[CH[c].top]/GPOOL.filter(k=>CH[k].top==CH[c].top).length,pct=v=>+v.toFixed(2)+'%';
@@ -1533,7 +1533,7 @@ const drawShop=()=>{drawFlw();$('sred').textContent=num(META.red);$('sblu').text
   $('stb').replaceChildren(...[['pal','동료','M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-5 3-8 8-8s8 3 8 8Z'],['itm','아이템','M4 10h16v10H4ZM2.500 6h19v4h-19ZM12 6v14M12 6C9 6 7 5 7 3.500S10 2 12 6c2-4 5-4 5-2.500S15 6 12 6Z'],['wpn','무기',SLOTS.weapon[1]],['arm','방어구',SLOTS.body[1]],['acc','장신구',SLOTS.acc[1]],['lab','실험실','M9 2h6M10 2v7L4 19c-1 2 0 3 2 3h12c2 0 3-1 2-3L14 9V2M7 15h10'],['evt','이벤트','M12 2l2.800 6.200 6.700.7-5 4.500 1.500 6.600-6-3.500-6 3.500 1.500-6.600-5-4.500 6.700-.7Z']].map(([k,t,d])=>{const b=el('button',(k==stab?'on':'')+(k=='evt'?' ev':k=='lab'?' lb':''));b.innerHTML=svgOf(d);b.append(t);b.setAttribute('aria-pressed',k==stab);b.onclick=()=>{stab=k;$('sgo').scrollLeft=0;drawShop()};return b}));
   $('sst').replaceChildren(...(stab=='arm'?['head','body']:[]).map(k=>{const b=el('button',k==aslot?'on asl':'asl',SLOTS[k][0]);b.setAttribute('aria-pressed',k==aslot);b.onclick=()=>{aslot=k;$('sgo').scrollLeft=0;drawShop()};return b}),...(!['pal','itm','evt','lab'].includes(stab)?[1,2,3,4,5]:[]).map(n=>{const b=el('button',n==sstar?'on':'',`${n}성`);b.setAttribute('aria-pressed',n==sstar);b.onclick=()=>{sstar=n;$('sgo').scrollLeft=0;drawShop()};return b}));
   const low=v=>META.red<v?'lk':'',need=v=>META.red<v?$('smsg').textContent=`붉은 수정이 ${v-META.red}개 모자라요.`:0;
-  $('sgo').replaceChildren(...(stab=='lab'?lbView():stab=='evt'?[evCard()]:stab=='pal'?[goods(low(PULL),'동료 1회 소환',SART.one,'동료 한 명','1성부터 4성까지 등장',PULL,()=>need(PULL)||pull(1)),goods(low(MPRICE),`동료 ${MULTI}회 소환`,SART.many,'한 번 더!',`${MULTI-1}번 값으로 ${MULTI}명`,MPRICE,()=>need(MPRICE)||pull(MULTI)),goods('','등장 동료와 확률',SART.rate,`동료 ${GPOOL.length}명`,`최대 5성 ${GRATE[5]}%`,'보기',()=>allChars())]
+  $('sgo').replaceChildren(...(stab=='lab'?lbView():stab=='evt'?[evCard()]:stab=='pal'?[goods(low(PULL),'동료 1회 소환',SART.one,'동료 한 명','스페셜은 4성으로 등장',PULL,()=>need(PULL)||pull(1)),goods(low(MPRICE),`동료 ${MULTI}회 소환`,SART.many,'한 번 더!',`${MULTI-1}번 값으로 ${MULTI}명`,MPRICE,()=>need(MPRICE)||pull(MULTI)),goods('','등장 동료와 확률',SART.rate,`동료 ${GPOOL.length}명`,`최대 5성 ${GRATE[5]}%`,'보기',()=>allChars())]
     :stab=='itm'?[goods(low(IPULL),'아이템 1회 뽑기',IART.one,'장비 한 개','무기·방어구·장신구',IPULL,()=>need(IPULL)||ipull(1)),goods(low(IMULTI),`아이템 ${MULTI}회 뽑기`,IART.many,'한 번 더!',`${MULTI-1}번 값으로 ${MULTI}개`,IMULTI,()=>need(IMULTI)||ipull(MULTI)),goods('','등장 아이템과 확률',SART.rate,`장비 ${Object.keys(ITEMS).length}개`,`5성 ${IRATE[5]}%`,'보기',()=>allItems())]
     :Object.keys(ITEMS).filter(k=>ITEMS[k].star==sstar&&ITEMS[k].slot==(stab=='arm'?aslot:stab=='acc'?'acc':'weapon')).map(k=>{const q=ITEMS[k];return goods('w'+(ready(q)&&META.gem<priceOf(k)?' lk':''),q.n,itemArt(q),'★'.repeat(q.star),itemText(q),ready(q)?priceOf(k):'준비 중',()=>wpnSheet(k),true)})))};
 /* 도감: 소속별 모든 동료 */
@@ -1947,6 +1947,8 @@ const SPR=o=>{if(!B||calm||(game.fast||1)>4)return;const l=B.pr??=[];if(l.length
   hel:(g,n,s,c,c2,o={})=>rep(n,i=>{const q=i/n;SPR({g,o:[X,(.1+q*(o.h||2.1))*z,Z,q*(o.tw||12),o.v??5,(o.q??.75)*z*(1-q*(o.cl||0)),(o.q??.75)*z*(1-q*(o.cl||0))],s:s.map(v=>v*z*(1-q*.35)),c:i%2?c2:c,w:q*.35,d:.75,...o})}),
   wal:(g,n,s,c,c2,o={})=>rep(n,i=>{const q=(i-(n-1)/2);SPR({g,p:[X-D*2.6,(o.y||.1),Z+q*(o.dz||.38)],b:[X+D*1.8,(o.y||.1),Z+q*(o.dz||.38)],s:s.map(v=>v*z*(1+.25*Math.sin(i*2.1))),c:i%2?c2:c,arc:o.arc||.5,d:.9,w:Math.abs(q)*.03,...o})}),
   emb:(c,s=1.15,o={})=>fx({k:11,x:X+(o.dx||0),y:(o.y??1.9)*z,z:Z+.6,s:s*z,c,d:.95,sg:1,gr:.25,...o})}};
+/* 동료 스킬의 다시 쓰기 시간: 약 15% 길게(5→6, 10→12, 13→15, 16→18초). 주인공의 수정화 둘은 그대로 */
+const CDUP=1.15;for(const q of Object.values(SK))if(q.who=='isa'||CH[q.who]?.top)q.cd=Math.round(q.cd*CDUP);
 const SGN={
  h2:[0,'#4fa8ff','#d8f4ff',(t,a,b,K)=>{K.spk('gem',7,.75,.17,a,b,.66,{e:.45});K.mot(1,16,b,'#ffffff',{up:1.8})}],
  h3:[0,'#ff3a4a','#ffb0a8',(t,a,b,K)=>{K.out('gem',12,[.10,.30,.10],a,b,{e:.6,sp:2.1});K.rng(a,2.6,2);K.spk('gem',5,.9,.15,'#8a1424',a,.5,{e:.4})}],
