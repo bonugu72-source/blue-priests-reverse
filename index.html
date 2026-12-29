@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 16.3</div>
+  <div id="ver">시제품 16.4</div>
 </section>
 
 <style>
@@ -2263,7 +2263,7 @@ let uview='';const openDun=(v='')=>{mode='lobby';B=null;parts=[];hideAll();uview
 /* ───────── 탐험: 수정 맞추기 ─────────
    넷을 이으면 빛줄기(한 줄), 꺾어 이으면 폭발(둘레 3×3), 다섯을 이으면 무지개(고른 색 전부) */
 const MGC=8,MGR=7,MGT=60,
- MGW=[[1500,500,10],[3000,1000,20],[4500,1800,40]], // [점수, 푸른 수정, 붉은 수정]
+ MGW=[[1500,1500,30],[3000,3000,60],[4500,5400,120]], // [점수, 푸른 수정, 붉은 수정]
  MGK=[['#2f8dff','#c8ecff',[[0,-1],[.62,-.25],[.62,.25],[0,1],[-.62,.25],[-.62,-.25]]],['#f0384a','#ffc4b8',[[-.52,-.78],[.52,-.78],[.92,-.18],[0,.92],[-.92,-.18]]],['#1fb56a','#c4ffd8',[[-.45,-.86],[.45,-.86],[.80,-.5],[.80,.5],[.45,.86],[-.45,.86],[-.80,.5],[-.80,-.5]]],['#f5b21c','#fff4b8',Array.from({length:10},(_,i)=>{const a=i*.6283-1.5708,q=i%2?.52:1;return[Math.cos(a)*q,Math.sin(a)*q+.04]})],['#a04cf0','#ecd0ff',[[0,-.92],[.95,.72],[-.95,.72]].flatMap(([x,y],i,l)=>{const[a,b]=l[(i+1)%3],[c,d]=l[(i+2)%3];return[[x+(c-x)*.16,y+(d-y)*.16],[x+(a-x)*.16,y+(b-y)*.16]]})],['#dfe6f6','#ffffff',Array.from({length:12},(_,i)=>[Math.cos(i*.5236)*.84,Math.sin(i*.5236)*.84])]],
  mgSay=t=>{$('m3y').textContent=t};
 let M3=null;
