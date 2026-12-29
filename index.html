@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 15.7</div>
+  <div id="ver">시제품 15.8</div>
 </section>
 
 <style>
@@ -728,7 +728,7 @@ const UNIQ={
   agares:{fn:'pierce',melee:0,big:0,pen:.5,cm:1.2,d:'무작위 적 하나를 꿰뚫는다. 방어력의 50%를 무시하고, 치명타로 피해가 1.2배가 된다.'},
   roa:{fn:'charm',cd:15,charm:2,c:'#b03a6a',d:'장미 가시로 무작위 적 하나를 공격하고 2턴 동안 유혹한다. 유혹당한 적은 우리 편의 공격을 모두 치명타(피해 2배)로 받는다.'},
   muhi:{fn:'petal',slow:3,d:'적 전체에게 꽃바람을 불어 공격하고 3턴 동안 둔화시킨다. 둔화된 적은 두 번에 한 번만 움직인다.'},
-  kurua:{fn:'blades',melee:0,dmg:15,all:1,bleed:2,drain:0,ice:0,d:'두 개의 칼날을 날려 모든 적을 번갈아 두 번씩 베고, 2턴 동안 출혈을 일으킨다. 출혈은 준 피해의 30%를 턴마다 고정 피해로 더 준다.'},
+  kurua:{fn:'blades',melee:0,dmg:15,all:1,bleed:2,br:.3545,brw:.3625,drain:0,ice:0,d:'두 개의 칼날을 날려 모든 적을 번갈아 두 번씩 베고, 2턴 동안 출혈을 일으킨다. 출혈은 준 피해의 약 35%를 턴마다 고정 피해로 더 준다.'},
   baem:{ice:0,bleed:1,d:'혀를 날름거리며 달려들어 적 하나를 공격하고 1턴 동안 출혈을 일으킨다. 출혈은 준 피해의 30%를 고정 피해로 더 준다.'},
   miho:{cd:15,one:1,ice:1,d:'적 하나를 세 번 연달아 할퀴고 1턴 동안 감전시킨다. 감전된 적은 움직이지 못하고, 큰 공격 준비도 끊긴다.'},
   toto:{buff:0,crit:1,d:'1턴 동안 우리 편의 기본 공격이 모두 치명타가 된다. 치명타는 피해가 2배다.'},
@@ -1973,7 +1973,7 @@ const useSkill=async k=>{if(!B||mode!='battle'||!k||!usable(k))return;const q=SK
   if(alive(B.fo).length){drawBtl();await bw(.25);await basic()}
   await endOurs()};
 const sealFoe=(f,n)=>{f.seal=Math.max(f.seal||0,n);f.charge=false;if(f.st=='wind')f.st='idle'};
-const afflict=(q,f,dm)=>{if(f.hp<=0)return;if(q.burn&&!resist(f,'jfire')){f.burn=q.burn;f.bd=dm*.25;f.bdBy=B.cu;burst(f.x,1.2,f.z,'#ff7a3a',22,1.8)}if(q.bleed&&!resist(f,'jfang')){f.bleed=q.bleed;f.bl=dm*.3;f.blBy=B.cu;burst(f.x,1.1,f.z,'#e0344f',22,1.6)}if(q.slow&&!resist(f,'jland')){f.slow=q.slow;f.slk=0;burst(f.x,.5,f.z,'#9fc8e8',18)}if(q.wet&&!resist(f,'x')){f.wet=q.wet;burst(f.x,.7,f.z,'#6fd8f0',30,2.2)}if(q.seal&&!resist(f,'x')){sealFoe(f,q.seal);burst(f.x,1.8,f.z,'#ffe9a0',26)}};
+const afflict=(q,f,dm)=>{if(f.hp<=0)return;if(q.burn&&!resist(f,'jfire')){f.burn=q.burn;f.bd=dm*.25;f.bdBy=B.cu;burst(f.x,1.2,f.z,'#ff7a3a',22,1.8)}if(q.bleed&&!resist(f,'jfang')){f.bleed=q.bleed;f.bl=dm*(q.br||.3);f.blBy=B.cu;burst(f.x,1.1,f.z,'#e0344f',22,1.6)}if(q.slow&&!resist(f,'jland')){f.slow=q.slow;f.slk=0;burst(f.x,.5,f.z,'#9fc8e8',18)}if(q.wet&&!resist(f,'x')){f.wet=q.wet;burst(f.x,.7,f.z,'#6fd8f0',30,2.2)}if(q.seal&&!resist(f,'x')){sealFoe(f,q.seal);burst(f.x,1.8,f.z,'#ffe9a0',26)}};
 const sane=()=>{const l=alive(B.al),m=l.filter(a=>!a.mad);return m.length?m:l},hurtPal=()=>sane().sort((a,b)=>a.hp/a.max-b.hp/b.max)[0],heroOr=()=>B.by.hero?.hp>0?B.by.hero:hurtPal(),wardU=(a,n)=>{a.sh=Math.max(a.sh,Math.round(n));fx({k:1,x:a.x,y:1,z:a.z+.5,s:1.7,c:'#ffd76a',d:.45});burst(a.x,1,a.z,'#ffe08a',18)};
 /* 따로 짠 스킬 효과. q=스킬, u=쓴 사람, pw=회복·보호막 배수, dm=피해 */
 const FN={
@@ -2002,7 +2002,7 @@ const FN={
   async petal(q,u,pw,dm){const l=alive(B.fo),D=dir();tone(420,.9,'sine',.07,1400);const X=l.reduce((n,f)=>n+f.x,0)/l.length;foc({x:X},.5,1.1);for(let i=0;i<110;i++)parts.push({x:X-D*(4+Math.random()*3.4),y:.3+Math.random()*2.3,z:-2.4+Math.random()*4.6,vx:D*(8+Math.random()*4),vy:(Math.random()-.3)*1.4,vz:(Math.random()-.5)*1.4,l:1.15+Math.random()*.3,c:hex(['#ff9ac0','#ffd0e4','#ff6a9a'][i%3]),s:.08+Math.random()*.05,k:2,g:0});for(let i=0;i<4;i++)fx({k:6,x:X-D*.6,y:.6+i*.5,z:-1+i*.8,s:.35,sx:9*D,c:'#ffb0d0',d:.6,t:-.1*i,a:.7});await bw(.42);for(const f of l){fx({k:0,x:f.x,y:1,z:f.z+.5,s:1.5,sx:D,r:.4,c:'#ff9ac0',d:.35});strike(f,dm,'#ffb0d0',u);afflict(q,f,dm);await bw(.08)}drawBtl();await bw(.3)},
   /* 칼날의 춤: 두 칼날이 번갈아 가며 적 모두를 두 번씩 벤다 */
   async blades(q,u,pw,dm){const l=alive(B.fo),n=l.length;if(!n)return;const D=dir(),bs=B.blades=[-1,1].map(e=>({x:u.x+D*.5,z:u.z+e*.7,x0:0,z0:0,e}));burst(u.x,1.4,u.z,'#ff3a4a',34,2);tone(900,.35,'sawtooth',.06,1700);await bw(.3);
-    for(let i=0;i<n*2;i++){const f=l[i%n],b=bs[(i+(n%2?0:i/n|0))%2];await go(b,f.x+(i%2?.35:-.35),f.z+(i%2?.4:-.3),.17);tone(1500-i%2*400,.14,'sawtooth',.07,500);shake=calm?0:.2;for(let k=0;k<14;k++){const a=(k/13-.5)*2.4;parts.push({x:f.x+Math.sin(a)*1.1,y:1.1+a*.55*b.e,z:f.z+.5,vx:Math.sin(a)*2.4,vy:a*b.e,vz:1,l:.55,c:hex(k%3?'#ff3a4a':'#ffffff'),s:.15})}fx({k:0,x:f.x,y:1,z:f.z+.5,s:1.5,sx:b.e,r:b.e*(.5+.4*(i%3)),c:'#ff3a4a',d:.3});strike(f,dm/2,'#ff5a6a',u);if(i>=n)afflict(q,f,dm);drawBtl()}
+    for(let i=0;i<n*2;i++){const f=l[i%n],b=bs[(i+(n%2?0:i/n|0))%2];await go(b,f.x+(i%2?.35:-.35),f.z+(i%2?.4:-.3),.17);tone(1500-i%2*400,.14,'sawtooth',.07,500);shake=calm?0:.2;for(let k=0;k<14;k++){const a=(k/13-.5)*2.4;parts.push({x:f.x+Math.sin(a)*1.1,y:1.1+a*.55*b.e,z:f.z+.5,vx:Math.sin(a)*2.4,vy:a*b.e,vz:1,l:.55,c:hex(k%3?'#ff3a4a':'#ffffff'),s:.15})}fx({k:0,x:f.x,y:1,z:f.z+.5,s:1.5,sx:b.e,r:b.e*(.5+.4*(i%3)),c:'#ff3a4a',d:.3});strike(f,dm/2,'#ff5a6a',u);if(i>=n)afflict(u.wk&&q.brw?{...q,br:q.brw}:q,f,dm);drawBtl()}
     await Promise.all(bs.map(b=>go(b,u.x,u.z+b.e*.5,.26)));B.blades=null},
   /* 엇갈린 칼날: 달려들어 적마다 두 칼로 세 번씩 베고, 마지막에 모두를 가로질러 X자로 벤다 */
   async cross(q,u,pw,dm){const D=side(u),l=alive(B.fo).sort((a,b)=>(a.x-b.x)*D);if(!l.length)return;const A='#ffb23a',C='#4ad0ff',blood=(f,n,v)=>{for(let i=0;i<n;i++)parts.push({x:f.x,y:(f.boss?1.3:.9)+(Math.random()-.5)*.5,z:f.z+.45,vx:D*(1+Math.random()*3)*v,vy:(.4+Math.random()*2.6)*v,vz:(Math.random()-.5)*2,l:.5+Math.random()*.5,c:hex(i%3?'#d01428':'#ff5a5a'),s:.05+Math.random()*.08,g:3.4})};
