@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 15.4</div>
+  <div id="ver">시제품 15.5</div>
 </section>
 
 <style>
@@ -2043,6 +2043,8 @@ const CDS={22:'h3 yura',24:'h2 merian miner liza',18:'i2',25:'agato kyrie elis',
 for(const t in CDS)for(const k of CDS[t].split(' '))SK[k].cd=+t;
 /* 일반 동료(최대 등급 4성 이하)는 10초씩 더 길다. 이사벨은 빠진다 */
 for(const q of Object.values(SK)){const t=CH[q.who]?.top;if(t&&t<5&&!q.aw)q.cd+=10}
+/* 모든 동료(이사벨 포함, 주인공과 각성 스킬 제외)는 여기에 5초를 더한다 */
+for(const q of Object.values(SK))if(q.who!='hero'&&!q.aw)q.cd+=5;
 const SGN={
   kuruaw:['M12 1l2.500 12-2.500 3-2.500-3ZM7.500 14h9M12 16v5M3 19c3 3 15 3 18 0M4 5l2.500 3M20 5l-2.500 3','#ff2a3a','#ffd0b0',(t,a,b,K)=>{K.spk('gem',9,1.0,.16,'#8a0c1c',a,.7,{e:.5});K.mot(0,26,a,'#ffb08a',{up:2.6,v:2})}],
  h2:[0,'#4fa8ff','#d8f4ff',(t,a,b,K)=>{K.spk('gem',7,.75,.17,a,b,.66,{e:.45});K.mot(1,16,b,'#ffffff',{up:1.8})}],
