@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 17.6</div>
+  <div id="ver">시제품 17.7</div>
 </section>
 
 <style>
@@ -787,7 +787,7 @@ const RFX={공격:{crit:15},방어:{cut:15},치유:{heal:20},보조:{aw:50},만�
  rfxText=c=>{const n={crit:v=>`기본 공격과 스킬이 ${v}% 확률로 치명타(피해 2배)가 된다`,cut:v=>`받는 피해가 ${v}% 줄어든다`,heal:v=>`회복량이 ${v}% 늘어난다`,aw:v=>`각성 게이지가 ${v}% 더 찬다`};return Object.entries(RFX[CH[c].role]).map(([k,v])=>n[k](v)).join('. ')+'.'};
 const BASIC={공격:20,방어:14,치유:12,보조:14,만능:16}; // 기본 공격: 스킬을 하나 쓰면 우리 편 중 무작위 한 명이 이어서 공격한다. 역할별 피해
 /* 각성 스킬: aw=1. 대기 시간 대신 각성 게이지를 쓴다 */
-SK.kuruaw={who:'kurua',aw:1,n:'칼날이 이끄는 길',sn:'칼날이 이끄는 길',cd:0,dmg:60,bleed:3,fn:'path',c:'#c81e2e',d:'하늘로 날아올라 무작위 적 하나에게 검을 내리꽂아 고정 피해를 주고, 3턴 동안 출혈을 일으킨다. 고정 피해는 방어력으로 줄지 않는다. 쓰고 나면 각성 게이지가 처음부터 다시 찬다.',i:'M12 1l2.500 12-2.500 3-2.500-3ZM7.500 14h9M12 16v5M3 19c3 3 15 3 18 0M4 5l2.500 3M20 5l-2.500 3'};
+SK.kuruaw={who:'kurua',aw:1,n:'칼날이 이끄는 길',sn:'칼날이 이끄는 길',cd:0,dmg:60,burn:3,fn:'path',c:'#c81e2e',d:'하늘로 날아올라 무작위 적 하나에게 검을 내리꽂아 고정 피해를 주고, 3턴 동안 화상을 입힌다. 화상은 준 피해의 25%를 턴마다 고정 피해로 더 준다. 고정 피해는 방어력으로 줄지 않는다. 쓰고 나면 각성 게이지가 처음부터 다시 찬다.',i:'M12 1l2.500 12-2.500 3-2.500-3ZM7.500 14h9M12 16v5M3 19c3 3 15 3 18 0M4 5l2.500 3M20 5l-2.500 3'};
 SK.yuraw={who:'yura',aw:1,n:'푸른빛의 그림자',sn:'푸른빛의 그림자',cd:0,dmg:15,hits:3,all:1,blind:2,fn:'shade',c:'#2f6ae8',d:'푸른빛이 되어 적의 등 뒤로 파고들어, 두 자루의 칼로 적 전체를 연달아 세 번씩 베고, 2턴 동안 실명을 일으킨다. 실명한 적은 기본 공격이 반드시 빗나간다. 쓰고 나면 각성 게이지가 처음부터 다시 찬다.',i:'M4 3l9 9M20 3l-9 9M4 3l1 4 3-3ZM20 3l-1 4-3-3ZM2 17q10-7 20 0-10 7-20 0ZM12 15v4'};
 SK.danianw={who:'danian',aw:1,n:'그림자 소멸',sn:'그림자 소멸',cd:0,half:.5,shm:2000,shn:2,fn:'vanish',c:'#4a3ad8',d:'그림자가 되어 무작위 적 하나를 꿰뚫고, 남은 체력의 절반을 앗아간다. 앗아간 체력만큼 자기에게 2턴 동안 보호막을 만든다(최대 2,000). 방어력과 보호막으로 막을 수 없다. 쓰고 나면 각성 게이지가 처음부터 다시 찬다.',i:'M20 2 9 13l-3-1-3 3 6 6 3-3-1-3L22 4ZM3 21l3-3M14 16a5 5 0 1 0 7-4'};
 for(const k in SK)if(SK[k].fn=='power')SK[k].d=`기본 공격을 강화해, 적 하나에게 기본 공격의 ${SK[k].pw}배 피해를 준다. 무기의 기본 공격 효과도 함께 나온다.`;
@@ -2141,13 +2141,13 @@ const FN={
      for(let k=0;k<12;k++)parts.push({x:f.x,y:(f.boss?1.3:.9)+(Math.random()-.5)*.6,z:f.z+.45,vx:-D*(1+Math.random()*3),vy:.4+Math.random()*2.6,vz:(Math.random()-.5)*2,l:.5+Math.random()*.4,c:hex(k%3?A:C),s:.06+Math.random()*.07,g:3});if(h==2)shake=calm?0:.35;if(f.hp>0)strike(f,dm,h%2?'#ffd8a0':'#9fd8ff',u);drawBtl();await bw(.10)}
     if(f.hp>0&&!resist(f,'x')&&blindTo(f,q.blind)){f.bsr=1;popSt(f.x,2.5*z,f.z,'blinds');drawBtl()}}
    tone(90,.4,'sawtooth',.12,36);await bw(.4);await back(u)},
-  /* 칼날이 이끄는 길: 솟구쳐 올랐다가 붉은 빛기둥과 함께 무작위 적 하나에게 내리꽂힌다. 고정 피해와 출혈 3턴 */
+  /* 칼날이 이끄는 길: 솟구쳐 올랐다가 붉은 빛기둥과 함께 무작위 적 하나에게 내리꽂힌다. 고정 피해와 화상 3턴 */
   async path(q,u,pw,dm){const l=alive(B.fo);if(!l.length)return;const t=l[Math.random()*l.length|0],D=side(u),R='#ff2a3a',z=t.boss?1.35:t.mini?.8:1;B.tg=t;foc(u,.5,.5);burst(u.x,.4,u.z,R,30,2.4);tone(180,.5,'sawtooth',.1,900);
    for(let i=0;i<6;i++){fx({k:3,x:u.x,y:1.2+i*.5,z:u.z-.1,s:1.6,sx:.35,c:R,d:.35,a:.7});await bw(.04)}fx({k:4,x:t.x,y:.05,z:t.z,s:2.3*z,c:R,d:1.1,flat:1});tone(900,.35,'sine',.08,200);await bw(.34);foc(t,.9,.6);
    for(const[w,c]of[[1.1,'#7a0a18'],[.62,R],[.26,'#ffffff']])fx({k:3,x:t.x,y:2.6,z:t.z+.15,s:4.6,sx:w,c,d:.62});await bw(.10);shake=calm?0:.8;tone(62,.8,'sawtooth',.18,26);tone(240,.4,'square',.08,60);
    for(let i=0;i<3;i++)fx({k:1,x:t.x,y:.07,z:t.z,s:(2.2+i*1.5)*z,c:i%2?'#ffb0a0':R,d:.55+i*.12,flat:1,t:-i*.06});for(const e of[-.9,-.3,.35,.95])fx({k:6,x:t.x,y:.25,z:t.z+.3,s:.26,sx:12,r:e,c:R,d:.45});
    for(let i=0;i<60;i++){const a=Math.random()*6.28,v=2+Math.random()*4;parts.push({x:t.x,y:.3,z:t.z,vx:Math.cos(a)*v,vy:1.5+Math.random()*4.5,vz:Math.sin(a)*v*.6,l:.6+Math.random()*.6,c:hex(i%4?i%2?R:'#8a0c1c':'#ffe0c0'),s:.06+Math.random()*.10,g:3})}
-   dust(t.x,t.z,16);strike(t,dm,'#ff5a4a',u,true);afflict(q,t,dm);if(t.bleed)popSt(t.x,2.6*z,t.z,'bleed');drawBtl();await bw(.62)},
+   dust(t.x,t.z,16);strike(t,dm,'#ff5a4a',u,true);afflict(q,t,dm);if(t.burn)popSt(t.x,2.6*z,t.z,'burn');drawBtl();await bw(.62)},
   async power(q,u){await basic(u,q.pw,q.n)},
   async slam(q,u,pw,dm){const l=alive(B.fo);if(!l.length)return;const X=l.reduce((n,f)=>n+f.x,0)/l.length-dir()*.3,Z=l.reduce((n,f)=>n+f.z,0)/l.length+.3;tone(260,.5,'sine',.1,900);await go(u,X,Z,.55,{h:3.4,g:[0,.95]});shake=calm?0:.5;fx({k:1,x:X,y:.07,z:Z,s:4.2,c:q.fx,d:.55,flat:1});fx({k:2,x:X,y:.6,z:Z+.5,s:2.8,c:q.fx,d:.35});dust(X,Z,22);tone(130,.45,'sawtooth',.13,45);u.at=u.len=.3;for(let i=0;i<26;i++){const a=i*.2417;parts.push({x:X+Math.cos(a)*.6,y:.25,z:Z+Math.sin(a)*.6,vx:Math.cos(a)*4.2,vy:1.6,vz:Math.sin(a)*4.2,l:.8,c:hex(i%3?q.fx:'#ffffff'),s:.2})}for(const f of l){burst(f.x,.8,f.z,q.fx,20,2);strike(f,dm,q.fx,u)}drawBtl();await bw(.35);await go(u,u.x0,u.z0,.42,{h:1.5,g:[.95,0]});u.big=u.hy=0},
   async karma(q,u,pw,dm){const n=Math.random()*3|0;msg('부적: '+['화상','치유','보호막'][n]);if(n==0){const t=mark();strike(t,dm,'#ff7a3a',u);afflict({burn:1},t,dm)}else if(n==1)cureU(u,55*pw);else{const l=alive(B.al);wardU(l[Math.random()*l.length|0],46*pw)}},
