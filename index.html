@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 19.8</div>
+  <div id="ver">시제품 19.9</div>
 </section>
 
 <style>
@@ -2350,7 +2350,7 @@ const sane=()=>{const l=alive(B.al),m=l.filter(a=>!a.mad);return m.length?m:l},h
 /* 따로 짠 스킬 효과. q=스킬, u=쓴 사람, pw=회복·보호막 배수, dm=피해 */
 const FN={
   /* 천둥 브레스: 번개를 모아 푸른 숨결을 쏘고, 적 전체를 왼쪽에서 오른쪽까지 훑는다. 피해와 감전 */
-  async breath(q,u,pw,dm){const D=side(u),l=alive(B.fo).sort((a,b)=>(a.x-b.x)*D);if(!l.length)return;const A='#2a8aff',C='#8fe0ff',N='#0c2a8a',H=1.75,M=()=>[u.x+D*.95,H+.2],zg=(x,z,h=5,s=.13)=>{let X=x+(Math.random()-.5)*1.6;for(let i=0;i<5;i++){const n=i==4?x:x+(Math.random()-.5)*1.1,y0=h-h*i/5,y1=h-h*(i+1)/5,L=Math.hypot(n-X,y1-y0)/2;for(const[w,c]of[[s*2.4,A],[s,'#f0fbff']])fx({k:6,x:(X+n)/2,y:(y0+y1)/2,z:z+.2,s:w,sx:L*1.25/w,r:Math.atan2(y1-y0,n-X),c,d:.28}),fx({k:6,x:(X+n)/2,y:(y0+y1)/2,z:z+.2,s:w,sx:-L*1.25/w,r:Math.atan2(y1-y0,n-X),c,d:.28});X=n}};
+  async breath(q,u,pw,dm){const D=side(u),l=alive(B.fo).sort((a,b)=>(a.x-b.x)*D);if(!l.length)return;const A='#2a8aff',C='#8fe0ff',N='#0c2a8a',H=1.42,M=()=>[u.x+D*.78,H+.16],zg=(x,z,h=5,s=.13)=>{let X=x+(Math.random()-.5)*1.6;for(let i=0;i<5;i++){const n=i==4?x:x+(Math.random()-.5)*1.1,y0=h-h*i/5,y1=h-h*(i+1)/5,L=Math.hypot(n-X,y1-y0)/2;for(const[w,c]of[[s*2.4,A],[s,'#f0fbff']])fx({k:6,x:(X+n)/2,y:(y0+y1)/2,z:z+.2,s:w,sx:L*1.25/w,r:Math.atan2(y1-y0,n-X),c,d:.28}),fx({k:6,x:(X+n)/2,y:(y0+y1)/2,z:z+.2,s:w,sx:-L*1.25/w,r:Math.atan2(y1-y0,n-X),c,d:.28});X=n}};
    foc(u,.5,.6);u.r=1.12*D;tone(70,1.1,'sawtooth',.14,190);fx({k:4,x:u.x,y:.05,z:u.z,s:2.3,c:A,d:1,flat:1});
    for(let i=0;i<8;i++){const[mx,my]=M();u.cast=Math.min(1,.2+i*.12);for(let k=0;k<7;k++){const a=Math.random()*6.28,R=1.1+Math.random()*.8;parts.push({x:mx+Math.cos(a)*R,y:my+Math.sin(a)*R,z:u.z+.3,vx:-Math.cos(a)*R*2.6,vy:-Math.sin(a)*R*2.6,vz:0,l:.42,c:hex(k%2?A:C),s:.10,g:0})}if(i%3==0)zg(u.x+(Math.random()-.5)*2.4,u.z-.2,4.6,.08);fx({k:1,x:mx,y:my,z:u.z+.5,s:1.3-i*.12,c:C,d:.2});await bw(.065)}
    shake=calm?0:.6;tone(48,1.3,'sawtooth',.2,28);tone(1900,.5,'square',.04,300);foc({x:l[l.length>>1].x},.8,1);
@@ -3513,7 +3513,7 @@ const sandB=()=>PROP.beast??=bake(()=>{const A='#c8924c',D='#8a5a30',L='#ecc88a'
    sweep(t=>[e*(.60+.05*t),1.1-1.0*t,-.9-.6*Math.sin(t*2)],t=>.32-.14*t,t=>.32-.14*t,()=>[0,0,1],D,{},10)}});
 return{sandB,sd,soft,sdBegin,sdEnd,FOGV,DSG,WB,ghosts,rigOf,props,sdraw}})();
 /* 산수 혼령: 아기 신수 (용, 뱀, 백호, 토끼, 망아지, 도마뱀) */
-const beast=(o,t,c)=>{sdBegin();const mv=o.walk>0,w=Math.sin(o.walk),at=o.at>0?Math.sin((1-o.at/o.len)*3.14):0,ca=o.cast||0,T1=calm?0:t,hr=c.horse,sn=c.snake,lz=c.lizard,ez=lz?1.42:1,by=(c.dragon?.4+Math.sin(T1*2.6)*.08:0)+(mv?Math.abs(w)*.12:0)+at*.28+ca*.2,SZ=c.awk?1.34:1.15,M=trs(o.x,by-(c.awk?.14:0),o.z,SZ,SZ*(1+Math.sin(T1*2.4)*.018),SZ,o.r,at*.28),d=(g,m,k,e=0)=>soft(g,mul(M,m),hex(k),Math.max(e>.5?e:e*.3,o.fl||0)),K=c.coat,B2=c.trim,A=c.cape,hy=hr?1.22:.98,hz=hr?.42:.32;shadows.push([o.x,o.z,c.dragon?.5:.62]);
+const beast=(o,t,c)=>{sdBegin();const mv=o.walk>0,w=Math.sin(o.walk),at=o.at>0?Math.sin((1-o.at/o.len)*3.14):0,ca=o.cast||0,T1=calm?0:t,hr=c.horse,sn=c.snake,lz=c.lizard,ez=lz?1.42:1,by=(c.dragon?.4+Math.sin(T1*2.6)*.08:0)+(mv?Math.abs(w)*.12:0)+at*.28+ca*.2,SZ=c.awk?1.10:1.15,M=trs(o.x,by-(c.awk?.14:0),o.z,SZ,SZ*(1+Math.sin(T1*2.4)*.018),SZ,o.r,at*.28),d=(g,m,k,e=0)=>soft(g,mul(M,m),hex(k),Math.max(e>.5?e:e*.3,o.fl||0)),K=c.coat,B2=c.trim,A=c.cape,hy=hr?1.22:.98,hz=hr?.42:.32;shadows.push([o.x,o.z,c.dragon?.5:.62]);
   d('dome',trs(0,hr?.68:.45,-.12,.31,.31,.46),K,.04);d('dome',trs(0,hr?.72:.46,.2,.25,.29,.22),B2,.04);
   if(!sn)for(const e of[-1,1])for(const z of[.2,-.36]){const q=mv?w*e*(z>0?1:-1)*.12:0;if(c.dragon)d('robe',trs(e*.2,.08,z,.1,.28,.12,0,.35),K);else{d('cyl',trs(e*.17,.0,z+q,hr?.075:.1,hr?.56:.34,hr?.08:.11),K,.03);d('dome',trs(e*.17,.05,z+q+.04,.11,.06,.13),hr?A:B2)}}
   else for(const e of[-1,1])d('dome',trs(e*.24,.12,.26+(mv?w*e*.1:0),.12,.13,.17),K);
@@ -3526,7 +3526,7 @@ const beast=(o,t,c)=>{sdBegin();const mv=o.walk>0,w=Math.sin(o.walk),at=o.at>0?M
   const tail=(n,f,k)=>{for(let i=0;i<n;i++){const q=i/n,[x,y,z,g]=f(q,i);d('dome',trs(x,y,z,g,g,g),k(i),.04)}},sw=Math.sin(T1*2)*.12;
   if(c.awk){const HN='#5a6484',FL=['#1c5cff','#3aa8ff','#a8ecff'],fl=Math.sin(T1*4)*.20-at*.35+ca*.25;
     d('dome',trs(0,hy-.10,hz+.32,.17,.10,.17),K,.04);d('box',trs(0,hy-.235-ca*.05,hz+.30,.24,.05+ca*.05,.22),'#4ac0ff',1);d('dome',trs(0,hy-.245-ca*.12,hz+.27,.15,.055,.17,0,ca*.25),K,.04);for(const e of[-1,1])for(let i=0;i<3;i++)d('cone',trs(e*(.12-i*.03),hy-.15,hz+.33+i*.06,.018,-.07,.018),'#eef6ff');
-    for(const e of[-1,1]){d('dwing',trs(e*.16,.80,-.16,e*1.0,1.0,1.0,-e*.30,0,-e*(.10+fl)),'#ffffff',.18);
+    for(const e of[-1,1]){d('dwing',trs(e*.16,.80,-.16,e*.84,.84,.84,-e*.30,0,-e*(.10+fl)),'#ffffff',.18);
       d('cone',trs(e*.18,hy+.18,hz-.02,.085,.34,.085,0,-.75,-e*.35),HN);d('cone',trs(e*.27,hy+.40,hz-.23,.062,.36,.062,0,-.25,-e*.05),HN);d('cone',trs(e*.29,hy+.02,hz-.08,.055,.26,.055,0,-1.0,-e*1.0),HN);d('cone',trs(e*.26,hy-.12,hz-.04,.045,.20,.045,0,-1.0,-e*1.4),HN);
       for(let i=0;i<3;i++)d('cone',trs(e*(.16+i*.045),.10,.30,.022,-.10,.022,0,-.7),'#c8d4ea')}
     /* 갈기와 등줄기에서 타오르는 푸른 불꽃 */
