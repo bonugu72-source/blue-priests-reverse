@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 16.1</div>
+  <div id="ver">시제품 16.2</div>
 </section>
 
 <style>
@@ -1816,7 +1816,7 @@ const drawDxv=()=>{const c=dxc,M=dxMax(c),v=dxStat(c,dxS),q=CH[c];$('dxt_l').tex
 const showDxd=()=>{mode='lobby';B=null;parts=[];hideAll();$('btl').classList.remove('pre');BG.cast=0;BG.at=0;show('dxd');drawDxd()},
  openDxd=c=>{if($('dxd').hidden)dxY=$('dls').scrollTop;dxc=c;dxW=awkOn(c);dxS=dxMax(c);BG.r=.25;$('dxr').scrollTop=0;showDxd();tone(620,.2,'sine',.07,900);clearTimeout(dxVt);dxVt=setTimeout(()=>{if(dxc==c&&!$('dxd').hidden&&!calm)vload([c])},220)},
  dxTurn=d=>{const h=hclean(SQ.dex)?dexHits():[],l=h.includes(dxc)?h:dexOf(CH[dxc].g);openDxd(l[(l.indexOf(dxc)+d+l.length)%l.length])};
-$('dxp').onclick=()=>dxTurn(-1);$('dxq').onclick=()=>dxTurn(1);$('dxx').onclick=()=>{openDex();$('dls').scrollTop=dxY};
+$('dxp').onclick=()=>dxTurn(-1);$('dxq').onclick=()=>dxTurn(1);$('dxx').onclick=()=>{const q=SQ.dex;dexClr();openDex();$('dls').scrollTop=q?0:dxY};
 {let px=null;const v=$('dxv');v.addEventListener('pointerdown',e=>{px=loc(e)[0];v.setPointerCapture(e.pointerId)});v.addEventListener('pointermove',e=>{if(px!=null){const x=loc(e)[0];BG.r+=(x-px)*.012;px=x}});for(const k of['pointerup','pointercancel'])v.addEventListener(k,()=>px=null)}
 /* 스킬 미리보기: 실제 전투와 같은 장면을 연습 상대에게 한 번 보여 주고 돌아온다. 저장되는 것은 없다 */
 const pvSkill=async(c,k)=>{const q=SK[k],v=dxStat(c,dxS),f=foeOf(4),E=1.12;cload([c]);S={name:heroName||'신입',awake:META.awake};hideAll();mode='battle';$('ubs').replaceChildren();parts=[];$('cutw').replaceChildren();loadScene(f.r);
@@ -1875,12 +1875,12 @@ let ftab='all',fsl=0,fkd='',fbk='pick',fbz=false;const fgsay=()=>{const n=jws().
   const l=q?.l||0,mx=l>=JLV,c=JCOST[l],G=GEMS[kd];$('fgi').innerHTML=jart(kd);$('fgn').textContent=G[1]+(l?` +${l}`:'');$('fgk').textContent=`${JGRP[G[0]][0]} 보석${q?.c?` · ${chName(q.c)} 장착 중`:''}`;$('fge').textContent=G[4];
   $('fgs').replaceChildren(el('span','',jtxt(kd,l)),...(mx?[]:[el('i','','→'),el('b','',jtxt(kd,l+1).split(' ')[1])]));$('fgp').replaceChildren(...(mx?[el('span','','최대 강화')]:[el('span','','성공 확률 '),el('b','',JRATE[l]+'%')]));
   const b=$('fgo');b.innerHTML='';if(!q)b.textContent='아직 없는 보석';else if(mx)b.textContent='강화 끝';else{b.innerHTML=FLWI;b.append(`${c}  강화`)}b.disabled=!q||mx||(META.sg||0)<c||fbz};
-$('fgb').onclick=()=>{if(fbz)return;const v=fbk;hideAll();show('bag');bagView(v=='pick'?'pick':'info');drawBag()};$('fgo').onclick=forge;
+$('fgb').onclick=()=>{if(fbz)return;bagClr();const v=fbk;hideAll();show('bag');bagView(v=='pick'?'pick':'info');drawBag()};$('fgo').onclick=forge;
 $('fgq').onclick=()=>sheet('보석 강화',()=>[...JRATE.map((p,l)=>row(`+${l+1} · 성공 확률 ${p}%`,`수정화 ${JCOST[l]}개`)),row('실패하면','수정화만 사라진다. 보석과 강화 단계는 그대로다.'),row('오르는 능력치',Object.values(JGRP).map(g=>`${g[0]} ${{hp:'체력',atk:'공격력',def:'방어력'}[g[1]]} ${g[2]} → ${g[2]+g[3]*JLV}`).join(' · '))]);
 const turnCh=d=>{const l=bagList();bch=l[(l.indexOf(bch)+d+l.length)%l.length];BG.r=.25;drawBag()};
 const bagClr=sbox('bsx','bag',()=>{bagPick();$('bpk').scrollTop=0});
 const openBag=()=>{bagClr();mode='lobby';B=null;parts=[];hideAll();show('bag');bagView('pick');drawBag();$('bpk').scrollTop=0};
-$('bagb').onclick=()=>openBag();$('bgx').onclick=()=>bview=='inv'?bagView('info'):bview=='info'?bagView('pick'):lobby();$('bcl').onclick=()=>bagView('info');$('bmg').onclick=()=>{bagView('inv');drawBag()};$('bgw').onclick=()=>growth(bch);$('bmr').onclick=()=>mergeSheet();$('bif').onclick=()=>dexSheet(bch);
+$('bagb').onclick=()=>openBag();$('bgx').onclick=()=>bview=='inv'?bagView('info'):bview=='info'?(bagClr(),bagPick(),bagView('pick')):lobby();$('bcl').onclick=()=>bagView('info');$('bmg').onclick=()=>{bagView('inv');drawBag()};$('bgw').onclick=()=>growth(bch);$('bmr').onclick=()=>mergeSheet();$('bif').onclick=()=>dexSheet(bch);
 $('bpt').onclick=()=>{const p=META.party,i=p.indexOf(bch);if(i>=0)p[i]=null;else{const j=p.indexOf(null);if(j<0)return sheet('출전 칸이 가득 찼다',()=>[row('다섯 명이 모두 정해져 있다','동료 편성에서 자리를 바꿀 수 있다.','편성으로',()=>{hideAll();friends()})]);p[j]=bch}keep();tone(i>=0?320:620,.2,'sine',.08);drawBag()};$('bpv').onclick=()=>turnCh(-1);$('bnx').onclick=()=>turnCh(1);
 $('bef').onclick=()=>sheet('장착 효과',()=>[row(chName(bch),effText({atk:gear(bch,'atk'),hp:gear(bch,'hp'),def:gear(bch,'def')})),...Object.entries(SLOTS).map(([k,[n]])=>{const q=itemOf(META.gear[bch]?.[k]);return row(n,q?`${q.n} · ${itemText(q,lvOf(META.gear[bch][k]))}${q.fx?`. ${q.fx(lvOf(META.gear[bch][k]))}`:''}`:'비어 있음')}),...jon(bch).sort((a,b)=>a.s-b.s).map(q=>jRow(q))]);
 $('bau').onclick=()=>{for(const k in SLOTS){const b=META.bag.filter(q=>ITEMS[q.i]?.slot==k&&[undefined,bch].includes(wearer(q.u))).sort((a,b)=>power(b)-power(a))[0];if(b)equip(bch,b.u)}keep();tone(620,.25,'sine',.09,930);drawBag()};
