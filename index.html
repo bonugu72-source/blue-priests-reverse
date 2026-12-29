@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 15.1</div>
+  <div id="ver">시제품 15.2</div>
 </section>
 
 <style>
@@ -426,13 +426,13 @@ button{transition:scale .1s,filter .15s}button:not(:disabled):active{scale:.95;f
 #bmsg{top:82px;font-size:18px;padding:0;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}#bmsg:not(:empty){padding:3px 44px 4px;background:linear-gradient(90deg,#0a0d2400,#0a0d24cc 22%,#0a0d24cc 78%,#0a0d2400);box-shadow:none}#bmsg:not(:empty)::before,#bmsg:not(:empty)::after{content:"";position:absolute;left:0;right:0;height:1.500px;background:linear-gradient(90deg,#e8b84e00,#e8b84e 30%,#fff3c8 50%,#e8b84e 70%,#e8b84e00)}#bmsg::before{top:0}#bmsg::after{bottom:0}
 #lft{left:14px;bottom:14px;gap:12px}#lft button{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 25%,#4a62b8,#121840 74%);box-shadow:0 0 0 2px #0a0d20,0 0 0 4px #e8b84e,inset 0 2px 2px #ffffff55,0 4px 10px #000a;font-size:14px;color:#fff;position:relative}#spd{font:400 21px 'Song Myung','Noto Serif CJK KR',serif!important}
 #lft button[aria-pressed=true]{background:radial-gradient(circle at 40% 25%,#ffcf6a,#b0641a 74%)}#lft button[aria-pressed=true]::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid;border-color:#ffe08a #0000 #ffe08a #0000;animation:rot 1.6s linear infinite}@keyframes rot{to{transform:rotate(1turn)}}
-#skl{right:12px;bottom:12px;gap:9px}#skl .rw{display:block}#skl .pic{display:none}#skl .bs{gap:9px}
-#skl button{width:min(68px,9.4cqw);height:78px;padding:0;border-radius:12px;overflow:visible;background:#0a0d24!important;box-shadow:0 0 0 2px #0a0d20,0 0 0 4px var(--kc),0 0 0 5px #fff6,0 5px 12px #000b;font-size:12px;transition:translate .15s,scale .1s}
+#skl{right:12px;bottom:12px;gap:8px}#skl .rw{display:block}#skl .pic{display:none}#skl .bs{gap:8px}
+#skl button{width:min(59px,8.2cqw);height:67px;padding:0;border-radius:12px;overflow:visible;background:#0a0d24!important;box-shadow:0 0 0 2px #0a0d20,0 0 0 4px var(--kc),0 0 0 5px #fff6,0 5px 12px #000b;font-size:12px;transition:translate .15s,scale .1s}
 #skl button>span.ar_{position:absolute;inset:0;border-radius:11px;overflow:hidden;display:block}#skl .ar_ :is(img,svg){width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}#skl .ar_::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 42%,var(--kc) 125%),linear-gradient(160deg,#fff5,#fff0 34%)}
-#skl button>b{position:absolute;left:0;right:0;bottom:3px;font-weight:400;font-size:13px;line-height:1.1;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 5px #000;letter-spacing:-.4px;white-space:nowrap}
-#skl svg.s{position:absolute;left:-6px;top:-7px;width:27px;height:27px;margin:0;padding:4px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff6,#0000 50%),var(--kc);box-shadow:0 0 0 2px #0a0d20,0 0 0 3px #ffe9a8;z-index:2}
+#skl button>b{position:absolute;left:0;right:0;bottom:3px;font-weight:400;font-size:12px;line-height:1.1;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 5px #000;letter-spacing:-.4px;white-space:nowrap}
+#skl svg.s{position:absolute;left:-6px;top:-7px;width:24px;height:24px;margin:0;padding:4px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff6,#0000 50%),var(--kc);box-shadow:0 0 0 2px #0a0d20,0 0 0 3px #ffe9a8;z-index:2}
 #skl button:not(:disabled){translate:0 -4px}#skl button:not(:disabled)::before{content:"";position:absolute;inset:-6px;border-radius:17px;box-shadow:0 0 16px 3px var(--kc),inset 0 0 0 2px #fff8c8;animation:rdy 1.1s ease-in-out infinite alternate}@keyframes rdy{from{opacity:.25}}
-#skl button:disabled{box-shadow:0 0 0 2px #0a0d20,0 0 0 4px #5a6288,0 4px 10px #000a;color:#c8cce0}#skl button:disabled .ar_ :is(img,svg){filter:saturate(.35) brightness(.55)}#skl button em{border-radius:11px;font:400 29px 'Song Myung','Noto Serif CJK KR',serif}.ub.mad i{box-shadow:0 0 0 1.500px #2a0408,0 0 0 2.500px #ff5a4a,0 0 10px 3px #ff1a2a}.ub.mad i b{background:linear-gradient(#ff9a8a,#ff1a2a 50%,#a00418)!important}.ub.mad i::after{display:none}.ub.mad::after{content:attr(data-g);position:absolute;left:50%;bottom:100%;margin-bottom:3px;transform:translateX(-50%);padding:1px 8px;border-radius:9px;white-space:nowrap;font-size:13px;line-height:1.3;color:#fff;background:#a00a1ce8;box-shadow:0 0 0 1px #ffb0a0;text-shadow:0 1px 2px #000}.ub.mad small.sts{display:none}
+#skl button:disabled{box-shadow:0 0 0 2px #0a0d20,0 0 0 4px #5a6288,0 4px 10px #000a;color:#c8cce0}#skl button:disabled .ar_ :is(img,svg){filter:saturate(.35) brightness(.55)}#skl button em{border-radius:11px;font:400 25px 'Song Myung','Noto Serif CJK KR',serif}.ub.mad i{box-shadow:0 0 0 1.500px #2a0408,0 0 0 2.500px #ff5a4a,0 0 10px 3px #ff1a2a}.ub.mad i b{background:linear-gradient(#ff9a8a,#ff1a2a 50%,#a00418)!important}.ub.mad i::after{display:none}.ub.mad::after{content:attr(data-g);position:absolute;left:50%;bottom:100%;margin-bottom:3px;transform:translateX(-50%);padding:1px 8px;border-radius:9px;white-space:nowrap;font-size:13px;line-height:1.3;color:#fff;background:#a00a1ce8;box-shadow:0 0 0 1px #ffb0a0;text-shadow:0 1px 2px #000}.ub.mad small.sts{display:none}
 #skl em:not(:empty){background:conic-gradient(#060818d0 var(--p),#06081833 0)}
 /* 쓰러진 동료의 스킬: 흑백으로 어둡게, 붉은 빗금. 대기 중(숫자)과 헷갈리지 않게 */
 #skl button.ko{box-shadow:0 0 0 2px #0a0d20,0 0 0 4px #3a1a20,0 3px 8px #000a;color:#8a8590}#skl button.ko .ar_ :is(img,svg){filter:grayscale(1) brightness(.26)}#skl button.ko .ar_::after{background:linear-gradient(to top right,#0000 48.500%,#c8323ab0 49.500% 50.500%,#0000 51.500%),linear-gradient(to bottom right,#0000 48.500%,#c8323ab0 49.500% 50.500%,#0000 51.500%)}#skl button.ko svg.s{filter:grayscale(1) brightness(.45)}#skl button.ko em:not(:empty){background:#05060ea0;font-size:15px;color:#ff9a90}
@@ -472,7 +472,7 @@ button{transition:scale .1s,filter .15s}button:not(:disabled):active{scale:.95;f
 #awk{position:absolute;inset:0;z-index:60;display:grid;grid-template-columns:auto auto;place-content:center;align-items:center;gap:5cqw;background:radial-gradient(circle at 38% 50%,#5a0c20,#12040c 70%);cursor:pointer;overflow:hidden}#awk>i{position:absolute;left:38%;top:50%;width:200cqw;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ff3a3a22 0 7deg,#0000 7deg 15deg);animation:awt 26s linear infinite}@keyframes awt{to{rotate:360deg}}
 #awk img{position:relative;height:86cqh;border-radius:14px;box-shadow:0 0 0 3px #e0a8ff,0 0 60px 10px #ff2a3a90;animation:awi .9s cubic-bezier(.2,1.2,.4,1) both}@keyframes awi{0%{opacity:0;scale:1.5;filter:brightness(6)}60%{opacity:1;filter:brightness(2.4)}to{filter:none}}#awk .tx{position:relative;display:grid;justify-items:center;gap:6px;color:#fff;animation:rowin .5s .7s both}#awk small{font-size:20px;color:#e8c0ff;letter-spacing:6px}#awk b{font:400 clamp(34px,13cqh,58px)/1.15 'Song Myung','Noto Serif CJK KR',serif;text-shadow:0 0 18px #ff3a4a}#awk span{font-size:28px}#awk em{font-style:normal;font-size:20px;color:#ffe9a8}#awk p{margin:10px 0 0;font-size:14px;color:#d8c0d0}@keyframes rowin{from{opacity:0;transform:translateX(30px)}}
 /* 각성 스킬 칸: 게이지가 다 차면 그 동료의 스킬 위에 생긴다 */
-#skl .bs{position:relative}#skl button.aws[hidden]{display:none}#skl button.aws{position:absolute;left:0;bottom:calc(100% + 15px);--kc:#b03cff!important;animation:awn .45s cubic-bezier(.2,1.6,.4,1) both}#skl button.aws>b{white-space:normal;font-size:12px;line-height:1.12;word-break:keep-all;padding:0 2px}#skl button.aws::before{box-shadow:0 0 20px 6px #c050ff,inset 0 0 0 2px #fff0ff!important}#skl button.aws .ar_::after{background:linear-gradient(#0000 34%,#7a14c8 112%),linear-gradient(160deg,#fff5,#fff0 34%)}@keyframes awn{from{scale:.2;opacity:0}}
+#skl .bs{position:relative}#skl button.aws[hidden]{display:none}#skl button.aws{position:absolute;left:0;bottom:calc(100% + 15px);--kc:#b03cff!important;animation:awn .45s cubic-bezier(.2,1.6,.4,1) both}#skl button.aws>b{white-space:normal;font-size:11.500px;line-height:1.1;word-break:keep-all;padding:0 1px}#skl button.aws::before{box-shadow:0 0 20px 6px #c050ff,inset 0 0 0 2px #fff0ff!important}#skl button.aws .ar_::after{background:linear-gradient(#0000 34%,#7a14c8 112%),linear-gradient(160deg,#fff5,#fff0 34%)}@keyframes awn{from{scale:.2;opacity:0}}
 #dxw{display:grid;grid-template-columns:1fr 1fr;gap:5px}#dxw:empty{display:none}#dxw button{min-height:38px;padding:0 8px;font-size:15px;color:#d5c8f0;border-radius:4px;background:linear-gradient(#2e2450,#171030);box-shadow:inset 0 0 0 1px #6a4aa0}#dxw .on{color:#fff;background:linear-gradient(#a050e0,#5a14a8);box-shadow:inset 0 0 0 1.500px #f0c8ff}
 /* 보누의 흑마법 실험실 */
 #lbp{display:none}#shop.lab{background:radial-gradient(70% 90% at 70% 45%,#4a0d18,#12060c 75%)}#shop.lab>.mid{grid-template-columns:clamp(150px,33cqw,330px) minmax(0,1fr)}#shop.lab #skp img{display:none}#shop.lab #skp #lbp{display:block;object-position:50% 20%}#shop.lab #skp{box-shadow:inset -2px 0 0 #c2323a}#shop.lab #skp>div{background:linear-gradient(#0a040800,#0a0408f2 34px)}#shop.lab #skb,#shop.lab #skn{color:#ff9a8a}#shop.lab #stb svg{display:none}#stb .lb{background:linear-gradient(#4a1220,#1c060c);color:#ff9f93}#stb .lb.on{background:linear-gradient(#d23a3a,#6a0f1c);color:#fff}
@@ -610,24 +610,24 @@ zzi|찌릿랑이|spirit|공격|elec|#ffd93d|bolt|j22:번개쿵
 ttang|땅랑이|spirit|방어|earth|#b98a56|leaf|j18:바위쿵
 pung|풍랑이|spirit|보조|wind|#8fe3b4|swirl|j18:바람쿵
 seju|구세주|blue|공격|holy|#5b4a6e|long halo staff|M66:구원의심판
-agato|아가토|blue|치유|holy|#d9b45c|short staff|H32:은총
+agato|아가토|blue|치유|holy|#d9b45c|short staff|H32:천사의 은총
 karuta|카루타|blue|공격|fire|#3a2f58|long sword|M56:일섬
-gaia|가이아|blue|방어|earth|#7a5a3a|long shield|g52:산의방패
+gaia|가이아|blue|방어|earth|#7a5a3a|long shield|g52:푸른 결계
 jakan|자칸|monk|공격|earth|#2b2622|short fist|p22:파쇄
 javer|자베르안|monk|보조|dark|#8a8fa8|long scythe|p27:심판
 bima|비마|monk|방어|wind|#4a3324|short fist|p27:철권
 dekal|데칼|monk|공격|water|#1f3a5c|long staff|p22:수룡봉
 karma|카르마|red|공격|fire|#1d1518|long horn staff|M60:인과응보
-danian|다니안|red|공격|fire|#a8452c|short sword|M40:쌍검
+danian|다니안|red|공격|fire|#a8452c|short sword|M40:지면강타
 pasri|파스리|red|보조|fire|#e0a070|bob staff|w10:저주
-kyrie|키리에|red|치유|holy|#e8dfe6|long staff|H31:성가
+kyrie|키리에|red|치유|holy|#e8dfe6|long staff|H31:바람의 노래
 michael|미카엘|red|공격|fire|#f0c94c|short wings sword|M34:망자도
 akira|아키라|frost|공격|ice|#e6f1fa|long sword|z30:빙결참
 miner|미네르|frost|방어|ice|#7fa8d4|bob spear|g50:서리갑옷
 vista|비스타|rauron|공격|wind|#4f8a5a|short bow|c34:열차돌진
-elia|엘리아|rauron|보조|holy|#d4dcf2|long staff|S30:별의노래
-elis|엘리스|rauron|치유|dark|#2a2440|bob claw|H30:치유의거울
-siren|세이렌|rauron|보조|water|#4fb5c9|long crown staff|a31:해일
+elia|엘리아|rauron|보조|holy|#d4dcf2|long staff|S30:꽃의 축배
+elis|엘리스|rauron|치유|dark|#2a2440|bob claw|H30:자연의 정화
+siren|세이렌|rauron|보조|water|#4fb5c9|long crown staff|a31:결정의 해일
 aspa|아스파리아|rauron|보조|water|#7fd4dc|long rose staff|a26:물바람
 aora|아오라|sky|보조|holy|#f2c4a0|long halo staff|S24:오로라
 babel|바벨로드|sky|만능|dark|#f4f0e6|short crown wings sword|a10:운명의주사위
@@ -637,16 +637,16 @@ hinoa|히노아|garden|치유|flower|#f2a0b8|bob rose staff|h50:디저트파티
 roa|로아|garden|보조|flower|#6aa85a|long rose staff|c25:장미가시
 muhi|사쿠라|garden|공격|flower|#3a1f33|long rose fan|a24:꽃보라
 hari|하리뭉|sansu|공격|elec|#66768f|dragon|a44:천둥비
-baem|뱀뱀이|sansu|보조|earth|#d6ab45|snake|z40:똬리감기
+baem|뱀뱀이|sansu|보조|earth|#d6ab45|snake|z40:혀날름
 miho|미호롱|sansu|공격|elec|#f3f5fb|tiger|n18x3:번개발톱
 toto|토토롱|sansu|보조|holy|#f5f2ee|rabbit|b1:사랑가득
 mang|망아찌|sansu|방어|wind|#4b3426|horse|S40:황금마갑
-ttoma|또마뱀|sansu|보조|wind|#5fae3c|lizard|w30:혀날름
+ttoma|또마뱀|sansu|보조|wind|#5fae3c|lizard|w30:똬리감기
 lumeon|루메온|ruin|만능|water|#4a3a38|orbs|a34:유성충돌
-agares|아가레스|ruin|공격|dark|#2a2636|helm sword|M42:파멸의일격
+agares|아가레스|ruin|공격|dark|#2a2636|helm sword|M42:죽음의 일격
 feitan|페이탄|ruin|만능|wind|#eeeaf2|storm|b0:운명의시계
-merian|메리안|ruin|보조|holy|#cdbb9c|wheel|b3:운명의바퀴
-kurua|쿠르아|ruin|공격|fire|#dcd6e6|big|M65:칼날파티
+merian|메리안|ruin|보조|holy|#cdbb9c|wheel|b3:명운바퀴
+kurua|쿠르아|ruin|공격|fire|#dcd6e6|big|M65:칼날의 춤
 sinus|시너스|ruin|보조|ice|#a9bdf0|staff|b0:별빛수정
 endiba|엔디바|rmonk|공격|fire|#2a1a1a|short fist|p22:화염연타
 tara|타라|rmonk|보조|holy|#b0503a|long staff|p27:불씨타격
@@ -728,11 +728,11 @@ const UNIQ={
   roa:{fn:'charm',cd:15,charm:2,c:'#b03a6a',d:'장미 가시로 무작위 적 하나를 공격하고 2턴 동안 유혹한다. 유혹당한 적은 우리 편의 공격을 모두 치명타(피해 2배)로 받는다.'},
   muhi:{fn:'petal',slow:3,d:'적 전체에게 꽃바람을 불어 공격하고 3턴 동안 둔화시킨다. 둔화된 적은 두 번에 한 번만 움직인다.'},
   kurua:{fn:'blades',melee:0,dmg:15,all:1,bleed:2,drain:0,ice:0,d:'두 개의 칼날을 날려 모든 적을 번갈아 두 번씩 베고, 2턴 동안 출혈을 일으킨다. 출혈은 준 피해의 30%를 턴마다 고정 피해로 더 준다.'},
-  baem:{ice:0,bleed:1,d:'똬리로 조여 적 하나를 공격하고 1턴 동안 출혈을 일으킨다. 출혈은 준 피해의 30%를 고정 피해로 더 준다.'},
+  baem:{ice:0,bleed:1,d:'혀를 날름거리며 달려들어 적 하나를 공격하고 1턴 동안 출혈을 일으킨다. 출혈은 준 피해의 30%를 고정 피해로 더 준다.'},
   miho:{cd:15,one:1,ice:1,d:'적 하나를 세 번 연달아 할퀴고 1턴 동안 감전시킨다. 감전된 적은 움직이지 못하고, 큰 공격 준비도 끊긴다.'},
   toto:{buff:0,crit:1,d:'1턴 동안 우리 편의 기본 공격이 모두 치명타가 된다. 치명타는 피해가 2배다.'},
   mang:{sht:1,d:'1턴 동안 우리 편 모두에게 보호막을 씌운다. 남은 보호막은 턴이 끝나면 사라진다.'},
-  ttoma:{weak:0,slow:2,d:'긴 혀로 적 하나를 공격하고 2턴 동안 둔화시킨다. 둔화된 적은 두 번에 한 번만 움직인다.'},
+  ttoma:{weak:0,slow:2,d:'똬리로 감아 적 하나를 공격하고 2턴 동안 둔화시킨다. 둔화된 적은 두 번에 한 번만 움직인다.'},
   sinus:{fn:'haste',buff:0,d:'3턴 동안 우리 편 모두의 스킬 대기 시간이 두 배 빨리 줄어든다.'},
   yura:{fn:'cross',cd:25,bleed:2,sn:'엇갈린칼날',c:'#a01c30',d:'적에게 돌진해 두 자루의 칼로 적 전체를 연달아 베고, 2턴 동안 출혈을 일으킨다. 출혈은 준 피해의 30%를 턴마다 고정 피해로 더 준다.'},
   hinoa:{fn:'dessert',heal1:0,d:'둘 중 하나가 무작위로 나온다. 가장 많이 다친 한 명을 크게 회복하거나, 적에게 디저트를 던져 폭발을 일으킨다.'}};
@@ -750,9 +750,9 @@ Object.assign(CH,{furfur:{name:'푸르푸르',role:'공격',hp:92,grow:3,d:'번�
 /* 형마다 늘 붙는 효과(%): crit 기본 공격과 스킬의 치명타 확률 · cut 받는 피해 감소 · heal 회복량 증가 · aw 각성 게이지가 더 차는 양 */
 /* ───────── 각성 ─────────
    AWK 각성할 수 있는 동료: k 각성 스킬이자 그림·모습의 열쇠(id+'w'), max 장비를 뺀 최대 전투력. META.wk={id:1}, META.ang = 천사의 결정체(얻는 방법은 아직 없다)
-   조건은 레벨과 능력치 강화가 모두 끝까지 오른 것. 새 동료를 더할 때는 AWL의 맨 뒤에 붙인다(기록 코드 순서) */
+   조건은 5성이고 레벨과 능력치 강화가 모두 끝까지 오른 것. 새 동료를 더할 때는 AWL의 맨 뒤에 붙인다(기록 코드 순서) */
 const AWK={kurua:{k:'kuruaw',max:6000}},AWL=['kurua'],AWCOST={ang:1,gem:20000},awkOn=c=>!!AWK[c]&&!!META.wk?.[c],skinOf=c=>(B?.pre?.c==c?B.pre.w:awkOn(c))?c+'w':c,
- awkOK=c=>[['레벨',chLv(c),lvMax(c)],...STATS.map(([k,n])=>[n+' 강화',stat(c,k),STMAX])],awkCan=c=>AWK[c]&&!awkOn(c)&&has(c)&&awkOK(c).every(q=>q[1]>=q[2])&&(META.ang||0)>=AWCOST.ang&&META.gem>=AWCOST.gem,
+ awkOK=c=>[['등급',starOf(c),5],['레벨',chLv(c),lvMax(c)],...STATS.map(([k,n])=>[n+' 강화',stat(c,k),STMAX])],awkCan=c=>AWK[c]&&!awkOn(c)&&has(c)&&awkOK(c).every(q=>q[1]>=q[2])&&(META.ang||0)>=AWCOST.ang&&META.gem>=AWCOST.gem,
  skCd=q=>q.aw?'각성 게이지가 다 차면 쓸 수 있다.':`다시 쓰기까지 ${q.cd}초.`;
 const RFX={공격:{crit:15},방어:{cut:15},치유:{heal:20},보조:{aw:50},만능:{crit:5,cut:5,heal:10,aw:20}},rfx=(c,k)=>RFX[CH[c]?.role]?.[k]||0,
  rfxText=c=>{const n={crit:v=>`기본 공격과 스킬이 ${v}% 확률로 치명타(피해 2배)가 된다`,cut:v=>`받는 피해가 ${v}% 줄어든다`,heal:v=>`회복량이 ${v}% 늘어난다`,aw:v=>`각성 게이지가 ${v}% 더 찬다`};return Object.entries(RFX[CH[c].role]).map(([k,v])=>n[k](v)).join('. ')+'.'};
@@ -1984,19 +1984,19 @@ const FN={
   async slam(q,u,pw,dm){const l=alive(B.fo);if(!l.length)return;const X=l.reduce((n,f)=>n+f.x,0)/l.length-dir()*.3,Z=l.reduce((n,f)=>n+f.z,0)/l.length+.3;tone(260,.5,'sine',.1,900);await go(u,X,Z,.55,{h:3.4,g:[0,.95]});shake=calm?0:.5;fx({k:1,x:X,y:.07,z:Z,s:4.2,c:q.fx,d:.55,flat:1});fx({k:2,x:X,y:.6,z:Z+.5,s:2.8,c:q.fx,d:.35});dust(X,Z,22);tone(130,.45,'sawtooth',.13,45);u.at=u.len=.3;for(let i=0;i<26;i++){const a=i*.2417;parts.push({x:X+Math.cos(a)*.6,y:.25,z:Z+Math.sin(a)*.6,vx:Math.cos(a)*4.2,vy:1.6,vz:Math.sin(a)*4.2,l:.8,c:hex(i%3?q.fx:'#ffffff'),s:.2})}for(const f of l){burst(f.x,.8,f.z,q.fx,20,2);strike(f,dm,q.fx,u)}drawBtl();await bw(.35);await go(u,u.x0,u.z0,.42,{h:1.5,g:[.95,0]});u.big=u.hy=0},
   async karma(q,u,pw,dm){const n=Math.random()*3|0;msg('부적: '+['화상','치유','보호막'][n]);if(n==0){const t=mark();strike(t,dm,'#ff7a3a',u);afflict({burn:1},t,dm)}else if(n==1)cureU(u,55*pw);else{const l=alive(B.al);wardU(l[Math.random()*l.length|0],46*pw)}},
   async kyrie(q,u,pw){const h=heroOr();cureU(h,(h.max-h.hp)*Math.min(1,Math.min(.9,.5*pw/healM(u.ch))*healM(u.ch)))},
-  /* 쌍검: 무작위 적의 머리 위로 큰 대검이 떨어진다 */
+  /* 지면강타: 무작위 적의 머리 위로 큰 대검이 떨어진다 */
   async guillo(q,u,pw,dm){const t=rndFoe();if(!t)return;foc(t,.7,1.3);fx({k:4,x:t.x,y:.05,z:t.z,s:1.9,c:'#ff4a3a',d:1.2,flat:1});B.gs={x:t.x,z:t.z,t:0,s:t.boss?.86:t.mini?.64:.76,h:t.boss?2:t.mini?1:1.5};tone(1200,.4,'sine',.06,420);await bw(.66);shake=calm?0:.6;tone(90,.5,'sawtooth',.15,34);fx({k:3,x:t.x,y:2,z:t.z,s:2.6,sx:.4,c:'#ff5a3a',d:.45});fx({k:1,x:t.x,y:.07,z:t.z,s:3.1,c:'#ff5a3a',d:.55,flat:1});dust(t.x,t.z,18);strike(t,dm,'#ff6a4a',u);afflict(q,t,dm);drawBtl();await bw(.62);if(B.gs){spark(t.x,1.4,t.z+.3,'#ff6a4a',30);B.gs=null}},
   /* 망자도: 혼이 3턴 동안 곁을 맴돈다 (그리기는 frame의 dcut) */
   async haunt(q,u,pw,dm){const t=rndFoe();if(!t)return;foc(t,.6,1);for(let i=0;i<3;i++){fx({k:5,x:u.x+(i-1)*.5,y:1.9,z:u.z,to:[t.x,1.2,t.z+.3],arc:1.1+i*.4,s:.5,c:'#9fe8ff',d:.42+i*.05});tone(700-i*120,.4,'sine',.05,240)}await bw(.45);fx({k:4,x:t.x,y:.05,z:t.z,s:1.7,c:'#8fd8ff',d:1,flat:1});fx({k:1,x:t.x,y:1.1,z:t.z+.5,s:2,c:'#9fe8ff',d:.5});strike(t,dm,'#9fe8ff',u);if(t.hp>0&&!resist(t,'x')){t.dcut=q.dcut;popSt(t.x,2.5,t.z,'dcut')}drawBtl();await bw(.4)},
   /* 펑크넷: 전자 그물에 갇혀 앞을 못 본다 */
   async net(q,u,pw,dm){const t=rndFoe();if(!t)return;const h=t.boss?1.4:t.mini?.75:1.05;foc(t,.6,1);fx({k:5,x:u.x+dir()*.4,y:1.4,z:u.z+.3,to:[t.x,h,t.z+.4],arc:.9,s:.6,c:'#ff6ae0',d:.36});tone(1400,.36,'square',.035,300);await bw(.36);fx({k:7,x:t.x,y:h,z:t.z+.5,s:2.6,gr:-.45,c:'#ff6ae0',d:.45});fx({k:4,x:t.x,y:.05,z:t.z,s:1.8,c:'#6ae8ff',d:1,flat:1});for(let i=0;i<5;i++)setTimeout(()=>tone(400+Math.random()*1500,.05,'square',.04),i*60);for(let i=0;i<34;i++)parts.push({x:t.x+(Math.random()-.5)*1.6,y:Math.random()*2.4,z:t.z+.4,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*2,vz:0,l:.5+Math.random()*.5,c:hex(i%2?'#ff6ae0':'#6ae8ff'),s:.07,k:5.25,g:0,dr:3});strike(t,dm,'#ff8ae8',u);if(t.hp>0&&!resist(t,'x')){t.net=t.blind=q.net;popSt(t.x,2.5,t.z,'net')}drawBtl();await bw(.45)},
-  /* 파멸의일격: 방어력 절반을 뚫는다 */
+  /* 죽음의 일격: 방어력 절반을 뚫는다 */
   async pierce(q,u,pw,dm){const t=rndFoe();if(!t)return;const D=side(u);await dash(u,t,'#a04cff',true);await swing(u,t,'#b45cff',2,()=>{fx({k:6,x:t.x+D*.9,y:1.05,z:t.z+.5,s:.6,sx:5*D,c:'#8a3cff',d:.4});fx({k:0,x:t.x,y:1.1,z:t.z+.6,s:1.9,sx:D,r:.8,c:'#d08aff',d:.4});fx({k:0,x:t.x,y:1.1,z:t.z+.6,s:1.9,sx:D,r:-.8,c:'#8a3cff',d:.4,t:-.06});pop(t.x,2.5,t.z,'관통!','#d8a0ff');strike(t,dm*q.cm,'#c07aff',u,false,{pen:q.pen,cr:1})});await back(u)},
   /* 장미가시: 땅에서 가시가 솟고 유혹에 빠진다 */
   async charm(q,u,pw,dm){const t=rndFoe();if(!t)return;foc(t,.6,1);fx({k:4,x:t.x,y:.05,z:t.z,s:1.8,c:'#ff7ab0',d:1.2,flat:1});B.th={x:t.x,z:t.z,t:0,s:t.boss?1.35:t.mini?.8:1};tone(300,.35,'triangle',.09,700);await bw(.3);strike(t,dm,'#ff8ab8',u);for(let i=0;i<26;i++)parts.push({x:t.x+(Math.random()-.5)*1.4,y:.5+Math.random()*1.6,z:t.z+.4,vx:(Math.random()-.5)*2,vy:1+Math.random()*1.4,vz:0,l:1.1,c:hex(i%2?'#ff7ab0':'#ffc0d8'),s:.08,k:2,g:1.2,dr:1});if(t.hp>0&&!resist(t,'x')){t.charm=q.charm;popSt(t.x,2.5,t.z,'charm')}drawBtl();await bw(.55);B.th=null},
   /* 꽃보라: 꽃바람이 적 전체를 훑고 지나간다 */
   async petal(q,u,pw,dm){const l=alive(B.fo),D=dir();tone(420,.9,'sine',.07,1400);const X=l.reduce((n,f)=>n+f.x,0)/l.length;foc({x:X},.5,1.1);for(let i=0;i<110;i++)parts.push({x:X-D*(4+Math.random()*3.4),y:.3+Math.random()*2.3,z:-2.4+Math.random()*4.6,vx:D*(8+Math.random()*4),vy:(Math.random()-.3)*1.4,vz:(Math.random()-.5)*1.4,l:1.15+Math.random()*.3,c:hex(['#ff9ac0','#ffd0e4','#ff6a9a'][i%3]),s:.08+Math.random()*.05,k:2,g:0});for(let i=0;i<4;i++)fx({k:6,x:X-D*.6,y:.6+i*.5,z:-1+i*.8,s:.35,sx:9*D,c:'#ffb0d0',d:.6,t:-.1*i,a:.7});await bw(.42);for(const f of l){fx({k:0,x:f.x,y:1,z:f.z+.5,s:1.5,sx:D,r:.4,c:'#ff9ac0',d:.35});strike(f,dm,'#ffb0d0',u);afflict(q,f,dm);await bw(.08)}drawBtl();await bw(.3)},
-  /* 칼날파티: 두 칼날이 번갈아 가며 적 모두를 두 번씩 벤다 */
+  /* 칼날의 춤: 두 칼날이 번갈아 가며 적 모두를 두 번씩 벤다 */
   async blades(q,u,pw,dm){const l=alive(B.fo),n=l.length;if(!n)return;const D=dir(),bs=B.blades=[-1,1].map(e=>({x:u.x+D*.5,z:u.z+e*.7,x0:0,z0:0,e}));burst(u.x,1.4,u.z,'#ff3a4a',34,2);tone(900,.35,'sawtooth',.06,1700);await bw(.3);
     for(let i=0;i<n*2;i++){const f=l[i%n],b=bs[(i+(n%2?0:i/n|0))%2];await go(b,f.x+(i%2?.35:-.35),f.z+(i%2?.4:-.3),.17);tone(1500-i%2*400,.14,'sawtooth',.07,500);shake=calm?0:.2;for(let k=0;k<14;k++){const a=(k/13-.5)*2.4;parts.push({x:f.x+Math.sin(a)*1.1,y:1.1+a*.55*b.e,z:f.z+.5,vx:Math.sin(a)*2.4,vy:a*b.e,vz:1,l:.55,c:hex(k%3?'#ff3a4a':'#ffffff'),s:.15})}fx({k:0,x:f.x,y:1,z:f.z+.5,s:1.5,sx:b.e,r:b.e*(.5+.4*(i%3)),c:'#ff3a4a',d:.3});strike(f,dm/2,'#ff5a6a',u);if(i>=n)afflict(q,f,dm);drawBtl()}
     await Promise.all(bs.map(b=>go(b,u.x,u.z+b.e*.5,.26)));B.blades=null},
@@ -2036,6 +2036,7 @@ const SPR=o=>{if(!B||calm||(game.fast||1)>4)return;const l=B.pr??=[];if(l.length
   wal:(g,n,s,c,c2,o={})=>rep(n,i=>{const q=(i-(n-1)/2);SPR({g,p:[X-D*2.6,(o.y||.1),Z+q*(o.dz||.38)],b:[X+D*1.8,(o.y||.1),Z+q*(o.dz||.38)],s:s.map(v=>v*z*(1+.25*Math.sin(i*2.1))),c:i%2?c2:c,arc:o.arc||.5,d:.9,w:Math.abs(q)*.03,...o})}),
   emb:(c,s=1.15,o={})=>fx({k:11,x:X+(o.dx||0),y:(o.y??1.9)*z,z:Z+.6,s:s*z,c,d:.95,sg:1,gr:.25,...o})}};
 /* 동료 스킬의 다시 쓰기 시간: 약 15% 길게(5→6, 10→12, 13→15, 16→18초). 주인공의 수정화 둘은 그대로 */
+for(const q of Object.values(SK))if(!q.sn&&q.n.includes(' '))q.sn=q.n.replaceAll(' ','');
 const CDUP=1.15;for(const q of Object.values(SK))if(q.who=='isa'||CH[q.who]?.top)q.cd=Math.round(q.cd*CDUP);SK.yura.cd=25;
 /* 스페셜 동료는 여기에 2초를 더하고, 유라만 1초를 뺀다 */
 for(const q of Object.values(SK))if(CH[q.who]?.top>4&&!q.aw)q.cd+=q.who=='yura'?-1:2;
@@ -2108,6 +2109,7 @@ const SGN={
  pargos:['M12 6a2 2 0 1 0-.1 0M12 6v15M7 10h10M4 14c0 4 4 7 8 7s8-3 8-7M4 14l-2 2M4 14l2.500 1.500M20 14l2 2M20 14l-2.500 1.500','#2a7a9a','#c8a050',(t,a,b,K)=>{K.drp('box',1,[.20,1.5,.16],'#8a9cac','#8a9cac',{y:.3,d:.95});K.drp('box',1,[.8,.14,.14],b,b,{y:1.4,d:.95});K.drp('ball',1,[.62,.2,.16],'#8a9cac','#8a9cac',{y:.35,d:.95});K.out('ball',12,[.12,.12,.12],a,'#a8e8ff',{arc:1.2,w:.25});K.rng(a,2.8,2,{flat:1})}],
  tau:['M4 4h13v7H4ZM10 11v11M17 5h3v5h-3M2 15l3 1M19 14l-3 2M15 20l2 1','#5a3aa8','#d0a8ff',(t,a,b,K)=>{K.drp('box',1,[1.15,.62,.62],'#4e4866','#4e4866',{y:.4,d:.8});K.drp('box',2,[.16,.72,.72],b,b,{y:.36,d:.8,q:.9,w:0,ry:0});K.spk('gem',10,.5,.12,a,b,1,{e:.5,w:.25});K.mot(4,16,'#3a3458','#5a5080',{v:3})}],
  zillian:['M8 8h8l2 10H6ZM9 8V5a3 3 0 0 1 6 0v3M12 11c1.500 2 2 3 0 4.500-2-1.500-1.500-2.500 0-4.500M7 21h10','#8ff0ff','#fff0b8',(t,a,b,K)=>{K.orb('ball',5,[.13,.17,.13],b,a,{q:1.1,q2:.55,v:2.6,y:1.1,e:1,d:1.2});K.bem(a,2.3,.45,{d:1});K.mot(3,16,'#ffffff',a,{up:.6,v:1.2,gv:.4})}]};
+[SGN.baem[0],SGN.ttoma[0]]=[SGN.ttoma[0],SGN.baem[0]];
 for(const k in SGN)if(SK[k]){const q=SK[k],g=SGN[k];if(g[0])q.i=g[0];if(!(q.ice&&q.fx=='#ffe45c'))q.fx=g[1]}
 /* 문양 그림: 스킬 그림을 빛나는 도장으로 */
 const SGT={},sgTex=k=>SGT[k]??=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),p=new Path2D(SK[k].i);x.translate(10,10);x.scale(4.5,4.5);x.lineCap=x.lineJoin='round';for(const[w,a]of[[3.6,.14],[2.6,.28],[1.7,1]]){x.lineWidth=w;x.strokeStyle=`rgba(255,255,255,${a})`;x.stroke(p)}const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t})();
