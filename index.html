@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 18.0</div>
+  <div id="ver">시제품 18.1</div>
 </section>
 
 <style>
@@ -1321,12 +1321,12 @@ const bell=()=>{for(const[f,v]of[[196,.16],[392,.07],[523,.05],[784,.03]])tone(f
 const mute=v=>{muted=META.mute=v;keep()};
 /* ───────── 배경 음악: bgm/ 폴더의 직접 만든 곡. 고리 구간은 앞의 0.25초를 뺀 길이다 ───────── */
 const BGL={title:[64,72],lobby:[96,112],battle:[96,152],boss:[112,168],win:[14,140],lose:[12,76]},BGV={title:.8,lobby:.72,battle:.62,boss:.62,win:.8,lose:.85},bufs=new Map;
-let bgn=null,bgs=null,bgv=null,bgq=0,ovr=null;
+let bgn=null,bgs=null,bgv=null,bgq=0,ovr=null,bgT0=0,bgRe=null; // bgT0 곡의 처음에 해당하는 시각, bgRe 소리 장치를 새로 만들 때 이어서 틀 자리
 const bload=async n=>{let b=bufs.get(n);if(!b){b=fetch(`bgm/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,x)=>ac.decodeAudioData(a,y,x)));b.catch(()=>bufs.delete(n));bufs.set(n,b);if(bufs.size>3){const k=[...bufs.keys()].find(k=>k!=n&&k!=bgn&&k!='win');bufs.delete(k)}}return b};
 const bgm=async n=>{if(n==bgn)return;bgn=n;const q=++bgq,t=ac.currentTime;if(bgs){const[s0,g0]=[bgs,bgv];bgs=null;g0.gain.cancelScheduledValues(t);g0.gain.setValueAtTime(g0.gain.value,t);g0.gain.linearRampToValueAtTime(0,t+.7);s0.stop(t+.75)}if(!n)return;
   let b;try{b=await bload(n)}catch{if(q==bgq)setTimeout(()=>{if(q==bgq)bgn=null},4000);return}if(q!=bgq)return;
   const s1=ac.createBufferSource(),g=ac.createGain(),[bt,bp]=BGL[n],L=bt*60/bp,one=n=='win'||n=='lose',u=ac.currentTime+.03;s1.buffer=b;s1.connect(g).connect(ac.destination);g.gain.setValueAtTime(one?BGV[n]:0,u);if(!one)g.gain.linearRampToValueAtTime(BGV[n],u+(n=='title'||n=='lobby'?1.2:.35));
-  if(one)s1.start(u,.24,L-.02);else{s1.loop=true;s1.loopStart=.25;s1.loopEnd=.25+L;s1.start(u,.25)}bgs=s1;bgv=g};
+  if(one)s1.start(u,.24,L-.02);else{const o=bgRe?.n==n?bgRe.o:0;s1.loop=true;s1.loopStart=.25;s1.loopEnd=.25+L;s1.start(u,.25+o);bgT0=u-o}bgRe=null;bgs=s1;bgv=g};
 /* 지금 화면에 맞는 곡을 고른다. 이야기나 선택 창에서는 하던 곡을 그대로 둔다 */
 const bgpick=()=>{if(!ac||ac.state!='running')return;let n=bgn;if(META.nobgm)n=null;else if(mode=='title')n='title';else if(mode=='lobby')n='lobby';else if(B?.pre)n='lobby';else if(mode=='battle')n=B?.over?ovr:B?.src.boss||B?.src.hot?'boss':'battle';if(mode=='battle'&&!B?.over)ovr=null;if(n!=bgn)bgm(n)};
 const bgset=v=>{META.nobgm=!v;keep();drawTb()},drawTb=()=>{$('tbg').classList.toggle('off',!!META.nobgm);$('tbg').setAttribute('aria-pressed',!META.nobgm)};
@@ -1537,13 +1537,20 @@ let tipN=0;const teamPow=()=>META.party.filter(Boolean).reduce((n,c)=>n+powOf(c)
 const drawLobby=()=>{self.socLobby?.();nbFin();$('lnn').hidden=!!META.nb?.c;$('lnb').setAttribute('aria-label',META.nb?.c?'뉴비 코스':'뉴비 코스, 동료를 고를 수 있다');$('lan').hidden=!atOk();$('lat').setAttribute('aria-label',atOk()?'출석, 오늘 보상을 받을 수 있다':'출석, 오늘은 받았다');{const n=mails().length;$('lmn').hidden=!n;$('lmn').textContent=n>99?'99+':n;$('lmb').setAttribute('aria-label',`우편함, 받을 보상 ${n}개`)}$('lname').textContent=heroName||'신입';$('gemt').textContent=num(META.gem);drawFlw();$('redt').textContent=num(META.red);const pn=Math.floor(META.red/IPULL),mn=owned().filter(canMerge).length,l=chLv('hero'),x=l>=HEROMAX?100:Math.floor(chXp('hero')/needXp(l)*100);for(const[k,n]of[['rn',pn],['ln',mn]]){$(k).hidden=!n;$(k).textContent=n}
   $('llv').textContent='Lv '+l;$('lpw').innerHTML=SIC.atk;$('lpw').append('팀 전투력 '+num(teamPow()));const b=el('b');b.style.width=x+'%';$('lxp').replaceChildren(b,el('span','',l>=HEROMAX?'최대 레벨':x+'%'));$('tip').textContent=TIPS[tipN%TIPS.length];
   const g=META.stage;$('lgt').textContent=g<ST.length?`${CONT[coOf(g)].n.replace(' 대륙','')} ${stNo(g)}. ${ST[g].n}`:'모든 스테이지 클리어!'};
-const wake0=()=>{ac??=new(self.AudioContext||self.webkitAudioContext)();if(ac.state!='running'&&!document.hidden)ac.resume().catch(()=>{})};
+/* 게임을 나갔다 돌아오면 소리를 이어 튼다. 아이폰은 돌아온 직후의 resume을 거절하거나, 켜졌다고 하면서 시계가 멈춰 있을 때가 있다.
+   그래서 0.5초마다 살펴 다시 켜고, 그래도 안 되면 다음에 화면을 누를 때 소리 장치를 새로 만들어 듣던 자리부터 튼다 */
+let acT=-1,acBad=0,acAt=0;const acNew=()=>{acAt=performance.now();acBad=0;acT=-1;return new(self.AudioContext||self.webkitAudioContext)()},acOn=()=>{try{ac.resume()?.catch?.(()=>{})}catch{}},
+ acChk=()=>{if(!ac||document.hidden)return;if(ac.state!='running'){acBad++;acT=-1;acOn();return}const t=ac.currentTime;acBad=t==acT?acBad+1:0;acT=t;if(acBad==2)try{const a=ac;a.suspend().then(()=>{if(a==ac&&!document.hidden)acOn()}).catch(()=>{})}catch{}},
+ acRe=()=>{const o=ac;bgRe=bgn&&bgs&&bgs.loop?{n:bgn,o:Math.max(0,(o.currentTime-bgT0)%(BGL[bgn][0]*60/BGL[bgn][1]))}:null;bgq++;bgn=bgs=bgv=null;ac=acNew();acOn();try{o.close().catch(()=>{})}catch{}},
+ acBack=()=>{if(!ac||document.hidden)return;for(const t of[0,250,800])setTimeout(()=>{if(ac&&!document.hidden&&ac.state!='running')acOn()},t)};
+setInterval(acChk,500);addEventListener('pageshow',acBack);addEventListener('focus',acBack);
+const wake0=()=>{ac??=acNew();if(document.hidden)return;if(acBad>2&&performance.now()-acAt>3e3)acRe();else if(ac.state!='running')acOn()};
 for(const k of['pointerup','keydown','touchend'])addEventListener(k,wake0,true);
 /* 연달아 눌러도 화면이 확대되지 않게 한다. touch-action을 따르지 않는 아이폰에서는 두 번째 누름의 기본 동작을 막고 누름은 직접 전한다 */
 {let S0=null,L0=null;const O={capture:true,passive:false},stop=e=>{if(e.cancelable)e.preventDefault()};document.addEventListener('touchstart',e=>{const t=e.touches[0];S0=e.touches.length==1?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{capture:true,passive:true});
  document.addEventListener('touchend',e=>{const t=e.changedTouches[0],s=S0;S0=null;if(!s||e.touches.length||Math.hypot(t.clientX-s.x,t.clientY-s.y)>12||e.timeStamp-s.t>450){L0=null;return}const p=L0;L0={x:t.clientX,y:t.clientY,t:e.timeStamp};if(!p||L0.t-p.t>500||Math.hypot(L0.x-p.x,L0.y-p.y)>60||!e.cancelable||/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName))return;
   e.preventDefault();if(!e.target.closest?.(':disabled'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,detail:1,clientX:t.clientX,clientY:t.clientY}))},O);
- for(const k of['gesturestart','gesturechange','dblclick'])document.addEventListener(k,stop,O)}document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume().catch(()=>{})});
+ for(const k of['gesturestart','gesturechange','dblclick'])document.addEventListener(k,stop,O)}document.addEventListener('visibilitychange',()=>{if(!ac)return;acBad=0;acT=-1;if(document.hidden)try{ac.suspend()?.catch?.(()=>{})}catch{}else acBack()});
 const hideAll=()=>{for(const i of['soc','att','nbc','frg','mbx','dxd','vn','say','cho','title','lobby','sheet','btl','form','map','shop','bag','dex','duel','dun','m3'])show(i,false)};
 const lobby=()=>{mode='lobby';B=null;parts=[];hideAll();show('lobby');drawLobby();if(RM&&META.motion==null)askMotion()};
 const askMotion=async()=>{mode='choice';show('lobby',false);const k=await choose('스킬 연출을 켤까요?','이 기기는 동작 줄이기가 켜져 있어서 스킬 장면과 움직임이 나오지 않는다. 옵션에서 언제든 바꿀 수 있다.',[['b','켜기','이 게임에서만 움직임을 모두 켠다.'],['r','그대로 두기','움직임을 줄인 채로 한다.']]);META.motion=k==0;setMotion(META.motion);keep();lobby()};
