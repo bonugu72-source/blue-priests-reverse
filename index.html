@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 15.8</div>
+  <div id="ver">시제품 15.9</div>
 </section>
 
 <style>
@@ -728,7 +728,7 @@ const UNIQ={
   agares:{fn:'pierce',melee:0,big:0,pen:.5,cm:1.2,d:'무작위 적 하나를 꿰뚫는다. 방어력의 50%를 무시하고, 치명타로 피해가 1.2배가 된다.'},
   roa:{fn:'charm',cd:15,charm:2,c:'#b03a6a',d:'장미 가시로 무작위 적 하나를 공격하고 2턴 동안 유혹한다. 유혹당한 적은 우리 편의 공격을 모두 치명타(피해 2배)로 받는다.'},
   muhi:{fn:'petal',slow:3,d:'적 전체에게 꽃바람을 불어 공격하고 3턴 동안 둔화시킨다. 둔화된 적은 두 번에 한 번만 움직인다.'},
-  kurua:{fn:'blades',melee:0,dmg:15,all:1,bleed:2,br:.3545,brw:.3625,drain:0,ice:0,d:'두 개의 칼날을 날려 모든 적을 번갈아 두 번씩 베고, 2턴 동안 출혈을 일으킨다. 출혈은 준 피해의 약 35%를 턴마다 고정 피해로 더 준다.'},
+  kurua:{fn:'blades',melee:0,dmg:15,all:1,bleed:2,br:80/339,brw:120/444,drain:0,ice:0,d:'두 개의 칼날을 날려 모든 적을 번갈아 두 번씩 베고, 2턴 동안 출혈을 일으킨다. 출혈은 준 피해의 약 24%(각성하면 27%)를 턴마다 고정 피해로 더 준다.'},
   baem:{ice:0,bleed:1,d:'혀를 날름거리며 달려들어 적 하나를 공격하고 1턴 동안 출혈을 일으킨다. 출혈은 준 피해의 30%를 고정 피해로 더 준다.'},
   miho:{cd:15,one:1,ice:1,d:'적 하나를 세 번 연달아 할퀴고 1턴 동안 감전시킨다. 감전된 적은 움직이지 못하고, 큰 공격 준비도 끊긴다.'},
   toto:{buff:0,crit:1,d:'1턴 동안 우리 편의 기본 공격이 모두 치명타가 된다. 치명타는 피해가 2배다.'},
@@ -762,6 +762,9 @@ const BASIC={공격:20,방어:14,치유:12,보조:14,만능:16}; // 기본 공�
 SK.kuruaw={who:'kurua',aw:1,n:'칼날이 이끄는 길',sn:'칼날이 이끄는 길',cd:0,dmg:60,bleed:3,fn:'path',c:'#c81e2e',d:'하늘로 날아올라 무작위 적 하나에게 검을 내리꽂아 고정 피해를 주고, 3턴 동안 출혈을 일으킨다. 고정 피해는 방어력으로 줄지 않는다. 쓰고 나면 각성 게이지가 처음부터 다시 찬다.',i:'M12 1l2.500 12-2.500 3-2.500-3ZM7.500 14h9M12 16v5M3 19c3 3 15 3 18 0M4 5l2.500 3M20 5l-2.500 3'};
 for(const k in SK)if(SK[k].fn=='power')SK[k].d=`기본 공격을 강화해, 적 하나에게 기본 공격의 ${SK[k].pw}배 피해를 준다. 무기의 기본 공격 효과도 함께 나온다.`;
 for(const k in SK)if(SK[k].dmg)SK[k].dmg=Math.round(SK[k].dmg*1.25); // 한 사람당 스킬이 하나라서 피해를 올린다
+/* 5성·레벨 40·강화 +30(장비 빼고)일 때 낼 피해로 맞춘다: [낼 피해, 그때의 공격력]. dmw = 각성했을 때 */
+const DMS={danian:[720,1154],michael:[630,1154],vista:[560,1063],akira:[600,1119],ttoma:[444,945],roa:[350,902],neige:[410,969],pasri:[320,1022],lumeon:[530,1061],yura:[490,1112],aspa:[340,945],muhi:[330,1016],atris:[320,1080],kurua:[339,1188]},dmOf=(q,w)=>w&&q.dmw||q.dmg;
+for(const k in DMS)SK[k].dmg=100*DMS[k][0]/DMS[k][1];SK.kurua.dmw=100*444/1742;
 const PULL=100,MULTI=11,MPRICE=1000,IPULL=50,IMULTI=500; // 붉은 수정: 동료 1회 값, 묶음 횟수, 동료 묶음 값, 아이템 1회 값, 아이템 묶음 값
 /* ───────── 뽑기 연출: 뒤집힌 카드 → 하나씩 또는 한 번에 열기. 황금 카드 = 최대 5성 동료 / 5성 아이템, 보라 카드 = 4성 아이템 ───────── */
 const CPOS=[[50,17],[69,20],[88,33],[88,67],[69,80],[50,83],[31,80],[12,67],[12,33],[31,20],[50,50]];
@@ -1777,7 +1780,7 @@ let dxVt=0,dxW=false,dxc='seju',dxS={l:1,s:1,e:0},dxY=0;
 const dxMax=c=>({l:lvMax(c),s:CH[c].top||0,e:STMAX}),dxNow=c=>has(c)?{l:chLv(c),s:starOf(c),e:null}:{l:1,s:CH[c].top?1:0,e:0},
  dxStat=(c,q)=>{const b=baseOf(c,q.l,q.s,dxW),e=k=>q.e==null?stat(c,k):q.e;return{a:b.a+stSum('atk',e('atk')),h:b.h+stSum('hp',e('hp')),d:b.d+stSum('def',e('def')),x:b.x*healX(e('atk'))*healM(c)}},
  dxSame=(a,b)=>a.l==b.l&&a.s==b.s&&a.e==b.e,
- dxNum=(q,v)=>{const k=v.a/100,o=[],R=CH[q.who].role;if(q.fn=='power')o.push(`피해 ${num(Math.round(BASIC[R]*q.pw*k))}`);else if(q.dmg)o.push(`피해 ${num(Math.round(q.dmg*k))}${q.hits>1?`씩 ${q.hits}번`:''}`);if(q.heal||q.heal1)o.push(`회복 ${num(Math.round((q.heal||q.heal1)*v.x))}`);if(q.shield||q.guard)o.push(`보호막 ${num(Math.round((q.shield||q.guard)*v.x))}`);if(q.fn=='path')o[o.length-1]=o.at(-1).replace('피해','고정 피해');o.push(q.aw?'각성 게이지':`다시 쓰기 ${q.cd}초`);return o.join(' · ')};
+ dxNum=(q,v)=>{const k=v.a/100,o=[],R=CH[q.who].role;if(q.fn=='power')o.push(`피해 ${num(Math.round(BASIC[R]*q.pw*k))}`);else if(q.dmg)o.push(`피해 ${num(Math.round(dmOf(q,dxW)*k))}${q.hits>1?`씩 ${q.hits}번`:''}`);if(q.heal||q.heal1)o.push(`회복 ${num(Math.round((q.heal||q.heal1)*v.x))}`);if(q.shield||q.guard)o.push(`보호막 ${num(Math.round((q.shield||q.guard)*v.x))}`);if(q.fn=='path')o[o.length-1]=o.at(-1).replace('피해','고정 피해');o.push(q.aw?'각성 게이지':`다시 쓰기 ${q.cd}초`);return o.join(' · ')};
 const drawDxd=()=>{const c=dxc;$('dxs').classList.toggle('wks',dxW);$('dxw').replaceChildren(...(AWK[c]?[['기본 모습',false],['각성 모습',true]].map(([n,w])=>{const b=el('button',w==dxW?'on':'',n);b.setAttribute('aria-pressed',w==dxW);b.onclick=()=>{if(dxW==w)return;dxW=w;if(w)dxS=dxMax(c);tone(w?330:520,.35,'sine',.09,w?990:390);drawDxd();if(!calm)vload([c])};return b}):[]));const q=CH[c],M=dxMax(c),N=dxNow(c),v=dxStat(c,dxS),h=has(c);
   $('dxe').innerHTML=emblem(c);$('dxn').textContent=chName(c);$('dxs').textContent=q.top?'★'.repeat(dxS.s)+'☆'.repeat(q.top-dxS.s):'';
   const set=(k,d)=>{const lo=k=='e'?0:1,w=dxS[k]==null?stat(c,'atk'):dxS[k],n=Math.max(lo,Math.min(M[k],w+d));if(n==dxS[k])return false;dxS={...dxS,[k]:n};tone(620,.06,'sine',.05);drawDxv();return true};
@@ -1936,7 +1939,7 @@ const start=(i,dg)=>{cload(META.party.filter(Boolean));const f=dg?dunFoe(dg):foe
 const enter=()=>{if(calm)return;const l=B.al,b=B;l.forEach((u,i)=>{const X=u.x,Z=u.z;u.x=X-5.5-i*.3;u.walk=1;b.tw.push({u,x0:u.x,z0:Z,x:X,z:Z,t:-i*.06,d:.62+i*.03,r:()=>{u.walk=0;dust(X,Z,5,.8)}})});for(const f of B.fo)if(f.ch){const X=f.x;f.x=X+5.5;f.walk=1;b.tw.push({u:f,x0:f.x,z0:f.z,x:X,z:f.z,t:0,d:.7,r:()=>{f.walk=0}})}else{f.gro=.05;fx({k:4,x:f.x,y:.05,z:f.z,s:f.boss?2.3:1.3,c:DSG[foeId(f)]?.glow||'#fff',d:1.1,flat:1});fx({k:3,x:f.x,y:1.9,z:f.z-.1,s:2,sx:f.boss?.6:.4,c:DSG[foeId(f)]?.glow||'#fff',d:.8,a:.7})}};
 const ours=()=>{B.busy=false;B.left=TURN;B.foeTurn=false;mark();msg(META.auto?'':'스킬을 하나 고르세요');drawBtl()};
 const pickK=able=>{const L=B.fo[0],t=sane().filter(u=>!u.mad),low=Math.min(...t.map(u=>u.hp/u.max)),c=L.hp>0&&L.charge;if(L.hp>0&&(c||B.src.boss))B.tg=L;const n=alive(B.fo).length;
-  const val=k=>{const q=SK[k];let v=(q.dmg||0)*dmgX(q.who)*(q.all?n:1)*(q.hits||1)-(q.cost||0);if(q.ice)v+=c?300:8;if(q.heal)v+=low<.55?220:low<.8?35:-9;if(q.heal1)v+=low<.55?240:low<.8?40:-9;if(q.shield)v+=c?200:12;if(q.taunt)v+=c?-5:B.taunt?-9:28;if(q.buff)v+=B.buff?-9:50;if(q.weak)v+=B.tg.weak?-5:45;if(q.drain&&low<.6)v+=30;if(q.slow)v+=B.tg.slow?0:40;if(q.wet)v+=B.tg.wet?0:45;if(q.seal)v+=c?250:15;if(q.crit)v+=B.crit?-9:45;if(q.burn||q.bleed)v+=8;const h=heroOr(),hl=h?.hp>0?h.hp/h.max:1;if(q.fn=='power')v+=BASIC[CH[q.who].role]*q.pw*dmgX(q.who)*(B.crit||B.tg.weak?2:1);if(q.fn)v+={cross:15,power:0,slam:0,blades:0,guillo:12,haunt:45,net:60,pierce:(q.dmg||0)*dmgX(q.who)*1.4,charm:45,petal:0,karma:20,kyrie:hl<.5?230:hl<.8?40:-20,train:0,aora:B.by.aora?.hp/B.by.aora?.max>.55&&(c||hl<.6)?90:-20,meteor:0,clock:55,path:400,haste:B.haste?-9:55,dessert:55,dice:60}[q.fn];return v};
+  const val=k=>{const q=SK[k];let v=(dmOf(q,B.by[q.who]?.wk)||0)*dmgX(q.who)*(q.all?n:1)*(q.hits||1)-(q.cost||0);if(q.ice)v+=c?300:8;if(q.heal)v+=low<.55?220:low<.8?35:-9;if(q.heal1)v+=low<.55?240:low<.8?40:-9;if(q.shield)v+=c?200:12;if(q.taunt)v+=c?-5:B.taunt?-9:28;if(q.buff)v+=B.buff?-9:50;if(q.weak)v+=B.tg.weak?-5:45;if(q.drain&&low<.6)v+=30;if(q.slow)v+=B.tg.slow?0:40;if(q.wet)v+=B.tg.wet?0:45;if(q.seal)v+=c?250:15;if(q.crit)v+=B.crit?-9:45;if(q.burn||q.bleed)v+=8;const h=heroOr(),hl=h?.hp>0?h.hp/h.max:1;if(q.fn=='power')v+=BASIC[CH[q.who].role]*q.pw*dmgX(q.who)*(B.crit||B.tg.weak?2:1);if(q.fn)v+={cross:15,power:0,slam:0,blades:0,guillo:12,haunt:45,net:60,pierce:(q.dmg||0)*dmgX(q.who)*1.4,charm:45,petal:0,karma:20,kyrie:hl<.5?230:hl<.8?40:-20,train:0,aora:B.by.aora?.hp/B.by.aora?.max>.55&&(c||hl<.6)?90:-20,meteor:0,clock:55,path:400,haste:B.haste?-9:55,dessert:55,dice:60}[q.fn];return v};
   const k=Object.keys(SK).filter(able).sort((a,b)=>val(b)-val(a))[0];return k&&val(k)>0?k:null};
 const auto=()=>{const k=pickK(usable);k?useSkill(k):basicTurn()};
 /* o: pen 방어력 무시 비율, src 지속 피해를 건 사람(그래프용) */
@@ -2129,7 +2132,7 @@ const sgRun=(k,t,D,em)=>{const g=SGN[k];if(!g||!B)return;const K=SGK(t,D),o=K.em
  sgHit=(t,by)=>{const g=B.sg;if(!g||!by||g.u!=by)return;const n=g.n.get(t)||0;if(n>2)return;g.n.set(t,n+1);if(n){fx({k:2,x:t.x,y:1,z:t.z+.5,s:1.2,c:SGN[g.k][1],d:.25});return}sgRun(g.k,t,side(by),true)};
 const cast=async(q,u)=>{let t=mark();B.cu=u;sgCast(q,u);try{await cast_(q,u,t)}finally{if(B)B.sg=null}madPay(u,MADS)};
 const cast_=async(q,u,t)=>{
-  const pw=powX(q.who),dm=q.dmg*(q.dmg?dbl(u):1)*dmgX(q.who)*(B.buff?B.bx:1),fx=q.fx||'#f3ecdc',fx_=window_fx;
+  const pw=powX(q.who),dm=dmOf(q,u.wk)*(q.dmg?dbl(u):1)*dmgX(q.who)*(B.buff?B.bx:1),fx=q.fx||'#f3ecdc',fx_=window_fx;
   if(q.fn){u.cast=1;tone(620,.4,'sine',.09,1100);if(q.fn!='power'){fx_({k:4,x:u.x,y:.05,z:u.z,s:1.5,c:fx,d:.9,flat:1});burst(u.x,1.3,u.z,fx,16)}await bw(.38);await FN[q.fn](q,u,pw,dm);return}
   const cure=(a,n)=>{if(a.nh>0||a.mad)return;n=Math.min(a.max-a.hp,Math.round(n));a.hp+=n;if(n>0)pop(a.x,1.7,a.z,'+'+Math.round(n),'#8ff0a8');healFx(a)};
   if(q.melee){if(q.cost){u.hp-=q.cost;burst(u.x,1,u.z,'#ff5a45',26);tone(140,.5,'sawtooth',.1,420);await bw(.35)}
