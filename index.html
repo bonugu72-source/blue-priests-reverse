@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 21.2</div>
+  <div id="ver">시제품 21.3</div>
 </section>
 
 <style>
@@ -912,7 +912,7 @@ SK.hariw={who:'hari',aw:1,n:'천둥 브레스',sn:'천둥 브레스',cd:0,dmg:60
 for(const k in SK)if(SK[k].fn=='power')SK[k].d=`기본 공격을 강화해, 적 하나에게 기본 공격의 ${SK[k].pw}배 피해를 준다. 무기의 기본 공격 효과도 함께 나온다.`;
 for(const k in SK)if(SK[k].dmg)SK[k].dmg=Math.round(SK[k].dmg*1.25); // 한 사람당 스킬이 하나라서 피해를 올린다
 /* 5성·레벨 40·강화 +30(장비 빼고)일 때 낼 피해로 맞춘다: [낼 피해, 그때의 공격력]. dmw = 각성했을 때 */
-const DMS={louie:[500,1063],danian:[720,1154],michael:[630,1154],vista:[560,1063],akira:[850,1119],ttoma:[444,945],roa:[350,902],neige:[410,969],pasri:[320,1022],lumeon:[750,1061],yura:[490,1112],aspa:[340,945],muhi:[330,1016],atris:[500,1080],siren:[450,945],agares:[700,1188],kurua:[339,1188]},dmOf=(q,w)=>w&&q.dmw||q.dmg;
+const DMS={louie:[500,1063],danian:[720,1154],michael:[630,1154],vista:[560,1063],akira:[850,1119],ttoma:[444,945],roa:[350,902],neige:[410,969],pasri:[320,1022],lumeon:[750,1061],yura:[490,1112],aspa:[340,945],muhi:[330,1016],atris:[500,1080],siren:[450,945],agares:[700,1188],miho:[350,1248],seju:[1200,1250],kurua:[339,1188]},dmOf=(q,w)=>w&&q.dmw||q.dmg;
 for(const k in DMS)SK[k].dmg=100*DMS[k][0]/DMS[k][1];SK.kurua.dmw=100*444/1742;SK.yuraw.dmg=100*300/1656;SK.karutaw.dmg=100*850/1656;SK.muhiw.dmg=100*1500/1735;SK.hariw.dmg=100*700/1691;
 const PULL=100,MULTI=11,MPRICE=1000,IPULL=30,IMULTI=300; // 붉은 수정: 동료 1회 값, 묶음 횟수, 동료 묶음 값, 아이템 1회 값, 아이템 묶음 값
 /* ───────── 뽑기 연출: 뒤집힌 카드 → 하나씩 또는 한 번에 열기. 황금 카드 = 최대 5성 동료 / 5성 아이템, 보라 카드 = 4성 아이템 ───────── */
@@ -1445,8 +1445,10 @@ const GB={red:{atk:1.15},frost:{atk:1.15},ruin:{atk:1.15},blue:{hp:1.15},sky:{hp
 /* 스페셜 소속별 최대 전투력: 4000에 더하는 값. 등급과 레벨이 오를수록 차이가 벌어진다 */
 const GPX={ruin:400,blue:300,red:300,cyber:200,sky:200,frost:200,rauron:100,sansu:100,garden:0};
 const RSH={공격:[430,290,150],방어:[185,545,385],치유:[260,480,300],보조:[320,400,260],만능:[330,360,280]};
+/* 따로 올린 공격력 배수. 전투력도 그만큼 오른다 */
+const ATUP={miho:1.4,seju:1.27};
 const MAXP=2500,baseOf=(c,lv0,s,wk)=>{const lv=Math.min(lv0,LVMAX),ov=c=='hero'?Math.max(0,lv0-LVMAX):0,q=CH[c],P=POW[s]*(1+(lv-1)*LVPOW),B0=(l,s)=>[100*POW[s]*(1+(l-1)*LVPOW)*gb(c,'atk'),(q.hp+(l-1)*q.grow)*POW[s]*gb(c,'hp'),100*gb(c,'def')];let[a,h,d]=B0(lv,s),X=1;if(q.top==5||c=='hero'){const he=c=='hero',[A,H,D]=B0(LVMAX,he?0:5),T=MAXP-STUP*40+(GPX[q.g]||0),g=(lv-1)/(LVMAX-1),k=he?g*g:g*(s-1)/4;X=1+(T/(A*2+H+D)-1)*k;a=Math.round(a*X);d=Math.round(d*X);h=k==1?T-a*2-d:h*X;if(!he){const[u,v,w]=RSH[q.role].map((n,i)=>n*gb(c,['atk','hp','def'][i])),S=a*2+h+d,z=S/(u*2+v+w);a=Math.round(a+(u*z-a)*k);d=Math.max(100,Math.round(d+(w*z-d)*k));h=S-a*2-d;
- if(wk&&AWK[c]){const T1=MAXP-STUP*40+(GPX[q.g]||0),S0=a*2+h+d,ex=(AWK[c].max-4000-(GPX[q.g]||0))*g*(.4+.6*(s-1)/4),y=ex/(u*2+v+w),da=Math.round(u*y),dd=Math.round(w*y);a+=da;d+=dd;h+=Math.round(ex)-da*2-dd;X*=(S0+ex)/S0}}}return{a:Math.round(a)+ov*HEROUP.a,h:Math.round(h)+ov*HEROUP.h,d:Math.round(d)+ov*HEROUP.d,x:P*X*(1+ov*.005)}},baseNow=c=>baseOf(c,chLv(c),starOf(c),awkOn(c));
+ if(wk&&AWK[c]){const T1=MAXP-STUP*40+(GPX[q.g]||0),S0=a*2+h+d,ex=(AWK[c].max-4000-(GPX[q.g]||0))*g*(.4+.6*(s-1)/4),y=ex/(u*2+v+w),da=Math.round(u*y),dd=Math.round(w*y);a+=da;d+=dd;h+=Math.round(ex)-da*2-dd;X*=(S0+ex)/S0}}}return{a:Math.round(a*(ATUP[c]||1))+ov*HEROUP.a,h:Math.round(h)+ov*HEROUP.h,d:Math.round(d)+ov*HEROUP.d,x:P*X*(1+ov*.005)}},baseNow=c=>baseOf(c,chLv(c),starOf(c),awkOn(c));
 const starOf=c=>CH[c].top?META.star[c]||1:0,cards=c=>META.card[c]||0,canMerge=c=>CH[c].top&&has(c)&&cards(c)>0&&starOf(c)<CH[c].top,chHp=c=>Math.round((baseNow(c).h+stSum('hp',stat(c,'hp'))+gear(c,'hp'))*(1+gc(c,'hpx')/100)),healM=c=>(1+rfx(c,'heal')/100)*(1+(B?.flip?0:gc(c,'hea'))/100),baseX=c=>baseNow(c).x,powX=c=>B?.pre?.c==c?B.pre.x:B?.by?.[c]?.pv?B.by[c].pv.pow:baseX(c)*healX(stat(c,'atk'))*healM(c)*(1+gc(c,'pow')/100),atkOf=c=>Math.round((baseNow(c).a+stSum('atk',stat(c,'atk'))+gear(c,'atk'))*(1+gc(c,'pow')/100)),dmgX=c=>(B?.pre?.c==c?B.pre.a:B?.by?.[c]?.pv?B.by[c].pv.atk:atkOf(c))/100,defOf=c=>baseNow(c).d+stSum('def',stat(c,'def'))+gear(c,'def'),defX=c=>100/defOf(c);
 let ac;const tone=(f,d=.2,type='triangle',v=.12,to=f)=>{if(muted||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)};
 const bell=()=>{for(const[f,v]of[[196,.16],[392,.07],[523,.05],[784,.03]])tone(f,2.4,'sine',v)};
@@ -2457,8 +2459,8 @@ const auto=()=>{const k=pickK(k=>usable(k)&&!B.rq?.includes(k));k?useSkill(k):ba
    맞은 사람에게 cq(때린 적)를 적어 두었다가 상대의 행동이 끝나면 counters()가 한 번씩 굴린다 */
 const CTRS={louie:100},ctrB=c=>CTR.includes(c)?CTRS[c]||CTRP:0,ctrP=u=>ctrB(u.ch)+gx(u,'ctr'),CTRP=30,CTR=['akira','karuta','pasri','danian','louie'],ctrD=c=>`적의 기본 공격이나 스킬에 피해를 받으면 ${ctrB(c)>99?'반드시':ctrB(c)+'% 확률로'} 때린 적에게 기본 공격으로 반격한다. 무기 효과와 치명타 같은 기본 공격 효과를 그대로 받고, 턴은 쓰지 않는다.`,CTRI='M5 9h9a5 5 0 0 1 0 10H8M9 4 4 9l5 5M15 5l5-2-1 5',
  counters=async()=>{const l=B.al.filter(u=>u.cq);if(!l.length)return;const old=B.tg;B.noc=true;for(const u of l){const t=u.cq;u.cq=null;if(!canAct(u)||!alive(B.fo).length||Math.random()*100>=ctrP(u))continue;B.tg=t.hp>0&&B.fo.includes(t)?t:null;B.ctr=true;pop(u.x,2.7,u.z,'반격!','#ffd36b');burst(u.x,1.1,u.z,'#ffd36b',18,1.6);tone(740,.18,'square',.05,1240);await bw(.28);await basic(u);B.ctr=false;await bw(.12)}B.noc=false;B.tg=old;drawBtl()};
-/* 광기: 유라가 쓰러지면 체력 대신 광폭 게이지 100으로 싸운다. 적의 공격으로는 줄지 않고, 움직일 때만 줄어든다. 다 쓰면 쓰러진다 */
-const MADG=100,MADB=15,MADS=30,MADT=`전투마다 한 번, 체력이 다하거나 즉사를 맞으면 쓰러지는 대신 광기 상태가 된다. 체력바가 붉은 광폭 게이지 ${MADG}으로 바뀌고, 이때는 적의 공격과 상태이상, 회복을 받지 않는다. 기본 공격을 하면 ${MADB}, 스킬을 쓰면 ${MADS}씩 게이지가 줄어들며, 다 떨어지면 쓰러진다.`,
+/* 광기: 유라가 쓰러지면 체력 대신 광폭 게이지 MADG로 싸운다. 적의 공격으로는 줄지 않고, 움직일 때만 줄어든다. 다 쓰면 쓰러진다 */
+const MADG=80,MADB=15,MADS=30,MADT=`전투마다 한 번, 체력이 다하거나 즉사를 맞으면 쓰러지는 대신 광기 상태가 된다. 체력바가 붉은 광폭 게이지 ${MADG}으로 바뀌고, 이때는 적의 공격과 상태이상, 회복을 받지 않는다. 기본 공격을 하면 ${MADB}, 스킬을 쓰면 ${MADS}씩 게이지가 줄어들며, 다 떨어지면 쓰러진다.`,
  goMad=u=>{u.mad=1;u.max0=u.max;u.max=u.hp=MADG;u.sh=0;for(const k of['frz','ice','zap','burn','bleed','wet','blind','bind','stuck','slow','weak','charm','net','dcut','seal','nh','mark'])u[k]=0;u.cq=null;u.bar.classList.add('mad');burst(u.x,1.1,u.z,'#ff2a3a',50,2.8);fx({k:3,x:u.x,y:1.9,z:u.z-.1,s:2.8,sx:.6,c:'#ff2a3a',d:.9});fx({k:1,x:u.x,y:.07,z:u.z,s:3,c:'#ff2a3a',d:.7,flat:1});pop(u.x,2.7,u.z,'광기!','#ff5a5a','cr');shake=calm?0:.45;tone(60,.9,'sawtooth',.14,220);bell();const m=`${chName(u.ch)}: 광기에 휩싸였다!`;msg(m)},
  madPay=(u,n)=>{if(!u?.mad||u.hp<=0||!B||B.pre)return;n=Math.min(n,u.hp);u.hp-=n;pop(u.x,2.2,u.z,'-'+n,'#ff4a4a');if(u.hp<=0){u.die=0;u.charge=false;msg(`${chName(u.ch)}의 광기가 모두 타 버렸다`);burst(u.x,1,u.z,'#8a1020',40,2);tone(200,.9,'sine',.1,40)}drawBtl()};
 /* 엔데바(네 대륙 뒤)부터 보스의 기본 공격과 스킬은 우리 편 방어력의 BSPEN만큼을 무시한다. 부하는 아니다 */
