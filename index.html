@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 21.0</div>
+  <div id="ver">시제품 21.1</div>
 </section>
 
 <style>
@@ -748,7 +748,7 @@ ttang|땅랑이|spirit|방어|earth|#b98a56|leaf|j18:바위쿵
 pung|풍랑이|spirit|보조|wind|#8fe3b4|swirl|j18:바람쿵
 seju|구세주|blue|공격|holy|#5b4a6e|long halo staff|M66:구원의심판
 agato|아가토|blue|치유|holy|#d9b45c|short staff|H32:천사의 은총
-karuta|카루타|blue|공격|fire|#3a2f58|long sword|M56:일섬
+karuta|카루타|blue|공격|fire|#3a2f58|long sword|M56:화문일도
 gaia|가이아|blue|방어|earth|#7a5a3a|long shield|g52:푸른 결계
 jakan|자칸|monk|공격|earth|#2b2622|short fist|p22:파쇄
 javer|자베르안|monk|보조|dark|#8a8fa8|long scythe|p27:심판
@@ -910,7 +910,7 @@ SK.hariw={who:'hari',aw:1,n:'천둥 브레스',sn:'천둥 브레스',cd:0,dmg:60
 for(const k in SK)if(SK[k].fn=='power')SK[k].d=`기본 공격을 강화해, 적 하나에게 기본 공격의 ${SK[k].pw}배 피해를 준다. 무기의 기본 공격 효과도 함께 나온다.`;
 for(const k in SK)if(SK[k].dmg)SK[k].dmg=Math.round(SK[k].dmg*1.25); // 한 사람당 스킬이 하나라서 피해를 올린다
 /* 5성·레벨 40·강화 +30(장비 빼고)일 때 낼 피해로 맞춘다: [낼 피해, 그때의 공격력]. dmw = 각성했을 때 */
-const DMS={louie:[500,1063],danian:[720,1154],michael:[630,1154],vista:[560,1063],akira:[600,1119],ttoma:[444,945],roa:[350,902],neige:[410,969],pasri:[320,1022],lumeon:[530,1061],yura:[490,1112],aspa:[340,945],muhi:[330,1016],atris:[320,1080],kurua:[339,1188]},dmOf=(q,w)=>w&&q.dmw||q.dmg;
+const DMS={louie:[500,1063],danian:[720,1154],michael:[630,1154],vista:[560,1063],akira:[850,1119],ttoma:[444,945],roa:[350,902],neige:[410,969],pasri:[320,1022],lumeon:[750,1061],yura:[490,1112],aspa:[340,945],muhi:[330,1016],atris:[500,1080],siren:[450,945],agares:[700,1188],kurua:[339,1188]},dmOf=(q,w)=>w&&q.dmw||q.dmg;
 for(const k in DMS)SK[k].dmg=100*DMS[k][0]/DMS[k][1];SK.kurua.dmw=100*444/1742;SK.yuraw.dmg=100*300/1656;SK.karutaw.dmg=100*850/1656;SK.muhiw.dmg=100*1500/1735;SK.hariw.dmg=100*700/1691;
 const PULL=100,MULTI=11,MPRICE=1000,IPULL=30,IMULTI=300; // 붉은 수정: 동료 1회 값, 묶음 횟수, 동료 묶음 값, 아이템 1회 값, 아이템 묶음 값
 /* ───────── 뽑기 연출: 뒤집힌 카드 → 하나씩 또는 한 번에 열기. 황금 카드 = 최대 5성 동료 / 5성 아이템, 보라 카드 = 4성 아이템 ───────── */
@@ -2618,7 +2618,7 @@ const SPR=o=>{if(!B||calm||(game.fast||1)>4)return;const l=B.pr??=[];if(l.length
 for(const q of Object.values(SK))if(!q.sn&&q.n.includes(' '))q.sn=q.n.replaceAll(' ','');
 const CDUP=1.15;for(const q of Object.values(SK))if(q.who=='isa'||CH[q.who]?.top)q.cd=Math.round(q.cd*CDUP);SK.yura.cd=25;
 /* 주인공, 이사벨, 스페셜 동료의 쿨타임(초)은 이 표로 정한다. 표에 없는 일반 동료는 위에서 계산한 값에 10초를 더한다 */
-const CDS={20:'louie',29:'kurua',30:'yura',24:'h3 merian miner liza',18:'i2',25:'agato kyrie elis',26:'h2 akira hinoa gaia pasri siren aspa babel atris roa muhi neige lumeon hari baem miho ttoma',28:'vista seju karuta karma danian michael elia aora agares feitan sinus toto mang'};
+const CDS={18:'i2',20:'louie',23:'agato vista elis',24:'h3 miner liza',25:'kyrie elia',26:'h2 akira gaia pasri siren aspa babel atris lumeon baem miho ttoma',27:'hari neige',28:'seju karuta karma michael aora agares feitan toto mang',29:'kurua hinoa roa muhi',30:'yura danian merian',40:'sinus'};
 for(const t in CDS)for(const k of CDS[t].split(' '))SK[k].cd=+t;
 /* 일반 동료(최대 등급 4성 이하)는 10초씩 더 길다. 이사벨은 빠진다 */
 for(const q of Object.values(SK)){const t=CH[q.who]?.top;if(t&&t<5&&!q.aw)q.cd+=10}
