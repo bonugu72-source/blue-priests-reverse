@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 24.5</div>
+  <div id="ver">시제품 24.6</div>
 </section>
 
 <style>
@@ -1513,7 +1513,7 @@ const MAXP=2500,baseOf=(c,lv0,s,wk)=>{const lv=Math.min(lv0,LVMAX),ov=c=='hero'?
 /* 인연: BND의 짝(a, b)을 둘 다 가지면 시작된다. META.bd[k]={l:인연 레벨 0~BNX, n:지금 미션의 진행}.
    레벨마다 푸른 수정 bdCost가 들고, BNG의 레벨로 올릴 때는 미션 하나를 끝내야 하며 이야기 한 편이 열린다. BNX가 되면 BNR을 받는다. 새 짝은 뒤에만 더한다(기록 코드가 순서를 쓴다).
    효과는 짝마다 fx에 레벨 순서로 [종류, 값]으로 적고, 지금 레벨까지 모두 더한다. 둘이 함께 출전할 때 두 사람에게만 붙는다(결투장 상대와 내전에는 없다).
-   종류: hp·atk·def 능력치, crit 치명타 확률, cd 치명타 피해, awn 각성에 필요한 게이지 감소, no_* 그 상태이상을 무효로 할 확률. 이야기의 뼈대는 작가가 정한 관계 그대로다. ['']은 해설 */
+   종류: hp·atk·def 능력치, crit 치명타 확률, cd 치명타 피해, awn 각성에 필요한 게이지 감소, no_* 그 상태이상을 무효로 할 확률, cds 스킬 대기 시간에서 빼는 초. 이야기의 뼈대는 작가가 정한 관계 그대로다. ['']은 해설 */
 const BNX=10,BNG=[1,4,7],bdCost=l=>l*1000,BNR={red:2000,sg:3},BNL=20,BNQ=[['함께 이기기',3],[`둘 다 레벨 ${BNL}`,2],['함께 보스 쓰러뜨리기',3]],BND=[
  {a:'karuta',b:'karma',c:'#ff5a6a',n:'갈라진 전우',fx:[['atk',30],['hp',100],['def',20],['crit',3],['atk',50],['cd',5],['hp',150],['awn',2],['def',40],['crit',5]],d:'함께 악마와 싸우던 동료였지만, 카르마의 배신으로 갈라졌다.',e:[
   ['같은 전장',[['','한때 카루타와 카르마는 같은 전장에 서던 동료였다.'],['karuta','카르마, 악마들이 몰려온다. 길은 내가 열게.'],['karma','열기만 해. 뒤는 내가 막을 테니.'],['','둘은 그렇게 몇 번이고 함께 전장에 나가 악마들과 맞서 싸웠다.']]],
@@ -1526,10 +1526,20 @@ const BNX=10,BNG=[1,4,7],bdCost=l=>l*1000,BNR={red:2000,sg:3},BNL=20,BNQ=[['함�
  {a:'agares',b:'akira',c:'#b06aff',n:'현상금과 망설임',fx:[['atk',30],['hp',50],['crit',8],['no_slow',10],['def',20],['def',30],['atk',45],['hp',100],['no_blind',10],['no_bleed',15]],d:'현상금이 걸린 아키라를 죽이러 간 아가레스는 싸우다가 그녀에게 사랑에 빠진다.',e:[
   ['현상금',[['','아키라에게 현상금이 걸렸다. 아가레스는 그녀를 죽이기 위해 직접 찾아갔다.'],['agares','네가 아키라인가. 네 목에 현상금이 걸려 있다.'],['akira','그래서 직접 왔다고? 쉽게 내줄 생각은 없어.']]],
   ['맞부딪친 칼',[['','두 사람의 칼이 맞부딪쳤다.'],['akira','왜 그래. 날 죽이러 온 거 아니었어?'],['agares','…….'],['','싸움이 이어지는 동안, 아가레스는 눈앞의 상대에게 관심이 생기기 시작했다.']]],
-  ['망설임',[['agares','현상금만 받으면 끝날 일이었다.'],['akira','그런데 왜 칼을 멈췄어?'],['agares','…나도 그걸 생각하는 중이다.'],['','죽이러 온 상대 앞에서, 아가레스는 고민에 빠졌다.']]]]}],
+  ['망설임',[['agares','현상금만 받으면 끝날 일이었다.'],['akira','그런데 왜 칼을 멈췄어?'],['agares','…나도 그걸 생각하는 중이다.'],['','죽이러 온 상대 앞에서, 아가레스는 고민에 빠졌다.']]]]},
+ {a:'danian',b:'yura',c:'#ff8a5a',n:'엇갈린 연인',fx:[['atk',20],['atk',30],['no_burn',10],['cd',5],['crit',3],['def',30],['hp',30],['awn',2],['hp',50],['cds',1]],d:'다니안과 유라는 연인 관계였지만, 서로 다른 길을 걷게 되었고 결국 원수 관계가 된다.',e:[
+  ['연인',[['','다니안과 유라는 연인 관계였다.'],['danian','옆에 있어. 그거면 돼.'],['yura','말 안 해도 그럴 생각이었어.'],['','그때의 두 사람은 서로의 곁이 당연했다.']]],
+  ['다른 길',[['','하지만 두 사람은 서로 다른 길을 걷고 말았다.'],['yura','정말 그쪽으로 갈 거야?'],['danian','…내 길이야. 따라오라고는 안 해.'],['','유라는 푸른 십자회에, 다니안은 붉은 십자회에 서 있었다.']]],
+  ['원수',[['','다시 마주했을 때, 두 사람은 더 이상 연인이 아니었다.'],['danian','비켜. 두 번 말 안 해.'],['yura','비킬 거였으면 칼을 뽑지도 않았어.'],['','연인이었던 두 사람은 그렇게 원수가 되었다.']]]]},
+ {a:'mioreti',b:'karma',c:'#ff4a6a',n:'끌어내린 날개',fx:[['atk',20],['atk',40],['hp',50],['hp',100],['def',15],['def',20],['awn',3],['no_burn',15],['crit',5],['cd',3]],d:'미오레타를 짝사랑하던 카르마는 올바른 길을 걸어가는 그녀를 끌어내리고, 결국 타락 천사로 빠뜨리게 된다.',e:[
+  ['짝사랑',[['','카르마는 미오레타를 짝사랑하고 있었다.'],['karma','…또 앞만 보고 걷는군.'],['mioreti','응? 카르마, 방금 뭐라고 했어?'],['karma','아무것도 아니야.'],['','미오레타는 올바른 길을 걸어가고 있었고, 카르마는 그 뒷모습을 바라볼 뿐이었다.']]],
+  ['뻗은 손',[['','바라보기만 하던 카르마는 결국 그녀에게 손을 뻗었다.'],['karma','그 길 끝에 나는 없잖아. 그러니 내 쪽으로 와.'],['mioreti','놔, 카르마. 난 이 길로 갈 거야.'],['','카르마는 손을 놓지 않았다. 올바른 길을 걷던 미오레타는 조금씩 끌려 내려갔다.']]],
+  ['타락 천사',[['','그리고 미오레타는 결국 타락 천사가 되었다.'],['mioreti','이게… 네가 원하던 거야?'],['karma','이제야 같은 곳에 섰네.'],['','짝사랑은 그녀의 날개를 물들인 뒤에야 멈췄다.']]]]}],
+ /* 인연에 쓰는 그림: 각성 일러스트. 미오레타는 카드와 마지막 이야기에서 타락 천사, 그 앞 이야기에서는 천사 */
+ bdK=(c,e=2)=>c+(c=='mioreti'&&e>1?'w2':'w'),
  bdOf=k=>{const q=META.bd?.[k],l=q?.l||0;return{l,n:q?.n||0,s:BNG.filter(g=>l>=g).length}},bdHas=q=>has(q.a)&&has(q.b),bdN=k=>{const q=BND[k],o=bdOf(k);return o.s>2?0:o.s==1?[q.a,q.b].filter(c=>has(c)&&chLv(c)>=BNL).length:Math.min(o.n,BNQ[o.s][1])},
  bdGate=k=>{const o=bdOf(k);return BNG[o.s]==o.l+1&&bdN(k)<BNQ[o.s][1]},bdRdy=k=>{const o=bdOf(k);return bdHas(BND[k])&&o.l<BNX&&!bdGate(k)&&META.gem>=bdCost(o.l+1)},bdCnt=()=>BND.filter((q,k)=>bdRdy(k)).length,
- BNK={hp:['체력','+',''],atk:['공격력','+',''],def:['방어력','+',''],crit:['치명타 확률','+','%'],cd:['치명타 피해','+','%'],awn:['각성에 필요한 게이지','-','%'],no_burn:['화상 무효 확률','+','%'],no_ice:['빙결 무효 확률','+','%'],no_slow:['둔화 무효 확률','+','%'],no_blind:['실명 무효 확률','+','%'],no_bleed:['출혈 무효 확률','+','%']},
+ BNK={cds:['스킬 쿨타임','-','초'],hp:['체력','+',''],atk:['공격력','+',''],def:['방어력','+',''],crit:['치명타 확률','+','%'],cd:['치명타 피해','+','%'],awn:['각성에 필요한 게이지','-','%'],no_burn:['화상 무효 확률','+','%'],no_ice:['빙결 무효 확률','+','%'],no_slow:['둔화 무효 확률','+','%'],no_blind:['실명 무효 확률','+','%'],no_bleed:['출혈 무효 확률','+','%']},
  bdT1=([k,v])=>`${BNK[k][0]} ${BNK[k][1]}${v}${BNK[k][2]}`,bdFx=(q,l)=>bdT1(q.fx[l-1]),bdSum=(q,l)=>{const o={};for(const[k,v]of q.fx.slice(0,l))o[k]=(o[k]||0)+v;return o},bdAll=(q,l)=>Object.entries(bdSum(q,l)).map(bdT1).join(', '),
  bndV=(c,k)=>{const p=META.party;return BND.reduce((n,q,i)=>(q.a==c||q.b==c)&&p.includes(q.a)&&p.includes(q.b)?n+(bdSum(q,bdOf(i).l)[k]||0):n,0)},
  /* 이긴 전투마다: 짝이 함께 나갔으면 다음 이야기의 미션을 한 칸 올린다 */
@@ -1588,8 +1598,8 @@ const vnArt=(k,foe)=>{const box=$('vnp');if(box.dataset.k==k)return;box.dataset.
     e=new Image;e.alt='';e.src=vnImg(k);e.style.cssText=`height:${z*100}cqh;top:${y*100}cqh;left:calc(${foe?74:26}cqw - ${(z*w/h*(fw>0?fx:.5)*100).toFixed(1)}cqh)`}
   if(foe)e.style.setProperty('--dx','6cqw');box.replaceChildren(e)};
 /* 인연 이야기: 대화 화면을 함께 쓴다. 인연의 그림은 각성했는지와 상관없이 모두 각성 일러스트다. a는 왼쪽, b는 오른쪽, 해설은 이름 없이 */
-const bdPlay=async(q,L)=>{const back=mode,V=$('vn');mode='vn';anchor=null;let skip=false,tm=0;for(const c of[q.a,q.b])new Image().src=vnImg(c+'w');$('vnp').dataset.k='';$('vnp').replaceChildren();V.style.setProperty('--a',`url(art/${q.a}w_l.jpg)`);V.style.setProperty('--b',`url(art/${q.b}w_l.jpg)`);V.classList.add('bd');$('vns').onclick=()=>{skip=true;next&&next(1)};show('vn');
-  for(const[w,x]of L){if(skip)break;const T=$('vnt');V.classList.toggle('nar',!w);if(w){$('vnn').textContent=chName(w);vnArt(w+'w',w==q.b)}tone(w?330:220,.08,'sine',.05);
+const bdPlay=async(q,L,e)=>{const back=mode,V=$('vn');mode='vn';anchor=null;let skip=false,tm=0;for(const c of[q.a,q.b])new Image().src=vnImg(bdK(c,e));$('vnp').dataset.k='';$('vnp').replaceChildren();V.style.setProperty('--a',`url(art/${bdK(q.a,e)}_l.jpg)`);V.style.setProperty('--b',`url(art/${bdK(q.b,e)}_l.jpg)`);V.classList.add('bd');$('vns').onclick=()=>{skip=true;next&&next(1)};show('vn');
+  for(const[w,x]of L){if(skip)break;const T=$('vnt');V.classList.toggle('nar',!w);if(w){$('vnn').textContent=chName(w);vnArt(bdK(w,e),w==q.b)}tone(w?330:220,.08,'sine',.05);
     let k=calm?x.length:0;const put=()=>{T.textContent=x.slice(0,k);V.classList.toggle('ty',k<x.length);if(k>=x.length)clearInterval(tm)};put();if(k<x.length)tm=setInterval(()=>{k++;put()},32);
     await new Promise(z=>next=all=>{if(!all&&k<x.length){k=x.length;put()}else z()});clearInterval(tm)}
   next=null;show('vn',false);V.classList.remove('bd','nar');mode=back};
@@ -1657,7 +1667,7 @@ const BKEY='two-crosses-backup',b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)
   if(ver>3){o.sg=z.num('sg',o.sg||0);const l=E?[...(o.jw||[])].sort((a,b)=>W.indexOf(a.c)-W.indexOf(b.c)||(a.s||0)-(b.s||0)):[],N=z.num('jn',l.length),R=[];for(let j=0;j<N;j++){const q=l[j]||{},a={u:j+1,i:SVJ[z.raw(6,E?SVJ.indexOf(q.i):0)],l:z.num('jl',q.l||0)};if(!a.i)throw 0;if(f('jc',q.c)){a.c=W[z.raw(wb,E?W.indexOf(q.c):0)];a.s=z.raw(2,q.s||0)}R.push(a)}if(!E)o.jw=R}
   if(ver>4&&f('at',o.at?.n))o.at={d:z.num('ad',o.at?.d||0),n:z.num('an',o.at?.n||0)};
   /* 7판: 각성. 다음에 더할 것은 sub를 올려서 이 뒤에 붙인다 */
-  if(ver>6){const sub=z.num('v7',10);if(sub>10)throw 0;o.ang=z.num('ag',o.ang||0);const n=z.raw(5,AWL.length),w={};if(n>AWL.length)throw 0;for(let i=0;i<n;i++)if(f('wk',o.wk?.[AWL[i]]))w[AWL[i]]=o.wk?.[AWL[i]]||1;o.wk=w;if(sub>0&&f('m9',o.m9))o.met[89]=1;
+  if(ver>6){const sub=z.num('v7',11);if(sub>11)throw 0;o.ang=z.num('ag',o.ang||0);const n=z.raw(5,AWL.length),w={};if(n>AWL.length)throw 0;for(let i=0;i<n;i++)if(f('wk',o.wk?.[AWL[i]]))w[AWL[i]]=o.wk?.[AWL[i]]||1;o.wk=w;if(sub>0&&f('m9',o.m9))o.met[89]=1;
    /* sub 2: 뉴비 코스와 그 우편. 우편의 보낸 곳은 lab으로 적혀 있어서 여기서 가려낸다 */
    if(sub>1){const n0=o.nb,c=NBC[z.raw(2,NBC.indexOf(n0?.c)+1)-1];if(c)o.nb={c,g:z.num('nbg',n0?.g||0),a:sub>2&&f('nba',!!n0?.a)?1:0};for(const q of o.mail||[])if((q.f=='lab'||q.f=='nb'||q.f=='ml'||q.f=='tw'||q.f=='jn'||q.f=='sk')&&f('nbm',q.f=='nb'))q.f='nb'}
    if(sub>3){if(f('m0',o.m0))o.met[104]=1;for(const q of o.mail||[])if((q.f=='lab'||q.f=='ml'||q.f=='tw'||q.f=='jn'||q.f=='sk')&&f('mlm',q.f=='ml'))q.f='ml'}
@@ -1670,8 +1680,8 @@ const BKEY='two-crosses-backup',b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)
    if(sub>7){if(f('m3',o.m3))o.met[119]=1;for(const q of o.mail||[])if((q.f=='lab'||q.f=='sk')&&f('skm',q.f=='sk'))q.f='sk'}
    /* sub 9: 첫 시작 선물을 받았는가, 각성 동료 선택권(위에서는 5성 선택권으로 적혀 있다) */
    if(sub>8){if(f('wel',o.wel))o.wel=1;for(const q of o.mail||[])if((q.k=='w'||q.k=='t'&&q.s>4)&&f('wtk',q.k=='w'))q.k='w'}
-   /* sub 10: 처음 세 짝의 인연. 짝을 더하면 다음 sub에서 이어 적는다 */
-   if(sub>9)for(let i=0;i<3;i++){const q=o.bd?.[i];if(f('bd',q&&(q.l||q.n))){const l=z.num('bds',q?.l||0),n=z.num('bdn',q?.n||0);(o.bd??={})[i]={l,n}}}}delete o.m3;delete o.m9;delete o.m0;
+   /* sub 10: 처음 세 짝의 인연, sub 11: 넷째와 다섯째 짝. 짝을 더하면 다음 sub에서 이어 적는다 */
+   if(sub>9)for(let i=0;i<(sub>10?5:3);i++){const q=o.bd?.[i];if(f('bd',q&&(q.l||q.n))){const l=z.num('bds',q?.l||0),n=z.num('bdn',q?.n||0);(o.bd??={})[i]={l,n}}}}delete o.m3;delete o.m9;delete o.m0;
   return{n,m:o}},
  SVJ='brev bres bvow bgap bfai bdec bfra rwis rfor rres rrag rsup dsma dint dwil dbra ddes gcou gsup glea gfor'.split(' '),
  saveShort=(n,m)=>{const z=coder();packSave(z,[...n].slice(0,15).join(''),saveClean(m),1);const t=to62(BigInt('0b1'+z.end()));return'BP'+to62(BigInt(parseInt(chk('4'+t),36)%14776336)+14776336n).slice(-4)+t},
@@ -2650,7 +2660,7 @@ const wpnTick=(b,d)=>{if(b.over)return;for(const a of me(b).al){if(a.hp<=0)conti
 /* 스킬을 쓸 때 옆에서 미끄러져 들어오는 그림과 이름 */
 const cutin=(c,n,kc,foe,img)=>{if(calm||(game.fast||1)>3)return;const d=el('div',foe?'e':''),p=el('p');d.id='cut';d.style.setProperty('--kc',kc);d.append(el('div','s_'),img||(c=='hero'?pic('art/hero_l.jpg'):ART[c]?pic(`art/${foe?c:skinOf(c)}_l.jpg`):chPic(c,0,foe).firstChild));p.append(el('small','',c?chName(c):B.src.n),el('b','',n));d.append(p);$('cutw').replaceChildren(d);d.style.setProperty('--sp',META.speed);setTimeout(()=>d.remove(),960);tone(foe?200:520,.3,'sawtooth',.05,foe?90:1300)},
  banner=(a,b,boss)=>{const d=el('div',boss?'boss':'');d.id='sbn';d.append(el('small','',a),el('b','',b));$('cutw').replaceChildren(d);setTimeout(()=>d.remove(),1700)};
-const useSkill=async k=>{if(!B||mode!='battle'||!k||!usable(k))return;const q=SK[k],u=B.by[q.who];mark();B.busy=true;B.cd[k]=q.cd*(1-gx(u,'cdr')/100);msg(q.n);drawBtl();if(k!='feitan'&&!q.aw&&!B.used.includes(k))B.used.push(k);if(q.aw)awZero(u);await showSkill(q,u);if(!q.aw)awGain(u,AWS);await cast(q,u);
+const useSkill=async k=>{if(!B||mode!='battle'||!k||!usable(k))return;const q=SK[k],u=B.by[q.who];mark();B.busy=true;B.cd[k]=Math.max(0,q.cd*(1-gx(u,'cdr')/100)-gx(u,'cds'));msg(q.n);drawBtl();if(k!='feitan'&&!q.aw&&!B.used.includes(k))B.used.push(k);if(q.aw)awZero(u);await showSkill(q,u);if(!q.aw)awGain(u,AWS);await cast(q,u);
   if(alive(B.fo).length){drawBtl();await bw(.25);await basic()}
   await endOurs()};
 const sealFoe=(f,n)=>{f.seal=Math.max(f.seal||0,n);f.charge=false;if(f.st=='wind')f.st='idle'};
@@ -3271,14 +3281,14 @@ const DUN=[['쉬움','#8fe0a0',6,[[15,.7,.8],[18,.7,.8],[17,.75,.85]],2000,50,'2
  dunFull=()=>false /* 보상이 우편함으로 가므로 가방이 가득 차도 떠날 수 있다 */;
 let bdt=1,bdB=false;const openBnd=(t=1)=>{mode='lobby';B=null;parts=[];hideAll();bdt=t;show('bnd');$('bnl').scrollTop=0;drawBnd()},
  bdSay=['','인연은 저절로 이어지지 않아요. 두 사람을 함께 출전시켜 주세요.','인연을 올릴 수 있는 두 사람이 있어요. 레벨업을 눌러 보세요.'],
- bdUp=async k=>{if(bdB||!bdRdy(k))return;const q=BND[k],o=bdOf(k),l=o.l+1,g=BNG.indexOf(l);bdB=true;META.gem-=bdCost(l);(META.bd??={})[k]={l,n:g<0?o.n:0};if(l==BNX){META.red+=BNR.red;META.sg=(META.sg||0)+BNR.sg}keep();if(g>=0)await bdPlay(q,q.e[g][1]);bdB=false;bell();drawBnd();
+ bdUp=async k=>{if(bdB||!bdRdy(k))return;const q=BND[k],o=bdOf(k),l=o.l+1,g=BNG.indexOf(l);bdB=true;META.gem-=bdCost(l);(META.bd??={})[k]={l,n:g<0?o.n:0};if(l==BNX){META.red+=BNR.red;META.sg=(META.sg||0)+BNR.sg}keep();if(g>=0)await bdPlay(q,q.e[g][1],g);bdB=false;bell();drawBnd();
   sheet(`${q.n} Lv.${l}`,()=>[row(`새 효과: ${bdFx(q,l)}`,`둘이 함께 출전하면 ${chName(q.a)}, ${chName(q.b)} 두 사람에게 붙는다.`),...(l>1?[row('지금까지 모두 더하면',bdAll(q,l))]:[]),...(l==BNX?[row('인연을 이룬 보상',`붉은 수정 ${num(BNR.red)}개, 수정화 ${BNR.sg}개를 받았다.`)]:[])])},
- bdSee=async(k,e)=>{if(bdB)return;if(e>=bdOf(k).s)return;bdB=true;await bdPlay(BND[k],BND[k].e[e][1]);bdB=false;drawBnd()},
+ bdSee=async(k,e)=>{if(bdB)return;if(e>=bdOf(k).s)return;bdB=true;await bdPlay(BND[k],BND[k].e[e][1],e);bdB=false;drawBnd()},
  bdEff=()=>sheet('인연 효과 목록',()=>BND.flatMap((q,k)=>{const l=bdOf(k).l,p=META.party,on=p.includes(q.a)&&p.includes(q.b);return[el('h3','gh',`${q.n} Lv.${l} · ${chName(q.a)}, ${chName(q.b)}${l?on?' · 적용 중':' · 함께 출전하면 적용':''}`),...Array.from({length:BNX},(_,i)=>{const d=row(`Lv.${i+1}  ${bdFx(q,i+1)}`,i<l?'얻은 효과':`푸른 수정 ${num(bdCost(i+1))}개${BNG.includes(i+1)?` · 미션: ${BNQ[BNG.indexOf(i+1)][0]}${BNG.indexOf(i+1)==1?'':` ${BNQ[BNG.indexOf(i+1)][1]}번`}`:''}`);if(i<l)d.classList.add('syon');return d})]})),
  bdCard=(q,k)=>{const o=bdOf(k),s=o.s,L=o.l,mx=L>=BNX,gt=bdGate(k),nx=bdCost(L+1),h=bdHas(q),rd=bdRdy(k),D=el('div','bnk'),H=el('h3','name'),t=el('div','t'),F=el('div','f'),b=el('button','gb'+(rd?' go':h||mx?' k':''),mx?'최대 레벨':h?'레벨업':'동료 찾기'),R=el('div','r');D.style.setProperty('--k',q.c);H.append(q.n+' ',el('em','',`Lv.${L}`));
   t.append(el('span',h?'':'no',h?'동료 완료':'동료 부족'));if(mx)t.append('인연을 이루었다');else if(!h)t.append(`${[q.a,q.b].filter(c=>!has(c)).map(chName).join(', ')} 필요`);else if(gt){const[m,x]=BNQ[s];t.append(`${m} ${bdN(k)}/${x}`)}else{const c=el('span','c'+(META.gem<nx?' lo':''));c.innerHTML=RIC.blu;c.append(num(nx));t.append(c)}
   b.disabled=mx||h&&!rd;b.onclick=()=>{if(!h){hideAll();return openShop()}bdUp(k)};
-  for(const c of[q.a,q.b]){const m=el('div','m'+(has(c)?'':' no'));{const f=el('div','ph');f.append(pic(`art/${c}w.jpg`));m.append(f)}m.append(has(c)?el('small','','Lv.'+chLv(c)):'',el('u',!has(c)?'nm':awkOn(c)?'wks':'',has(c)?stars(c):chName(c)));m.setAttribute('role','img');m.setAttribute('aria-label',chName(c)+(has(c)?` 레벨 ${chLv(c)}`:', 아직 없음'));F.append(m)}
+  for(const c of[q.a,q.b]){const m=el('div','m'+(has(c)?'':' no'));{const f=el('div','ph');f.append(pic(`art/${bdK(c)}.jpg`));m.append(f)}m.append(has(c)?el('small','','Lv.'+chLv(c)):'',el('u',!has(c)?'nm':awkOn(c)?'wks':'',has(c)?stars(c):chName(c)));m.setAttribute('role','img');m.setAttribute('aria-label',chName(c)+(has(c)?` 레벨 ${chLv(c)}`:', 아직 없음'));F.append(m)}
   q.e.forEach(([n],e)=>{const x=el('button','',`${e+1}화`);x.disabled=e>=s;x.setAttribute('aria-label',`${e+1}화 ${e<s?n+' 다시 보기':'아직 열리지 않음'}`);x.onclick=()=>bdSee(k,e);R.append(x)});F.append(R);
   const e=el('p','e');if(L)e.append('인연 구성원 ',el('b','',bdAll(q,L)));else e.append('두 사람을 함께 출전시키면 효과가 붙는다');const e2=el('p','e2');if(!mx)e2.append(`다음 Lv.${L+1}  ${bdFx(q,L+1)}`);if(s<3&&h&&!gt)e2.append(` · Lv.${BNG[s]} 미션 ${BNQ[s][0]} ${bdN(k)}/${BNQ[s][1]}`);D.append(H,t,b,el('p','',q.d),e,...(mx?[]:[e2]),F);return D},
  drawBnd=()=>{$('bnf').textContent=`푸른 수정 ${num(META.gem)}`;$('bns').textContent=`이야기 ${BND.reduce((n,q,k)=>n+bdOf(k).s,0)}/${BND.length*3}편`;const n=bdCnt();$('bti').hidden=!n;$('bti').textContent=n;$('bt0').className=bdt?'':'on';$('bt1').className=bdt?'on':'';$('bnc').textContent=bdt?bdSay[n?2:1]:'같은 소속끼리 모이면 모두가 강해져요.';
