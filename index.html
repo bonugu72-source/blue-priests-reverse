@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 25.1</div>
+  <div id="ver">시제품 25.2</div>
 </section>
 
 <style>
@@ -982,7 +982,7 @@ for(const k in SK)if(SK[k].fn=='power')SK[k].d=`기본 공격을 강화해, 적 
 for(const k in SK)if(SK[k].dmg)SK[k].dmg=Math.round(SK[k].dmg*1.25); // 한 사람당 스킬이 하나라서 피해를 올린다
 /* 5성·레벨 40·강화 +30(장비 빼고)일 때 낼 피해로 맞춘다: [낼 피해, 그때의 공격력]. dmw = 각성했을 때 */
 const DMS={takion:[500,1158],mioreti:[200,1032],louie:[400,1063],danian:[720,1154],michael:[630,1154],vista:[560,1063],akira:[850,1119],ttoma:[444,945],roa:[350,902],neige:[410,969],pasri:[320,1022],lumeon:[750,1061],yura:[490,1112],aspa:[340,945],muhi:[330,1016],atris:[500,966],siren:[450,945],agares:[700,1188],miho:[350,1248],seju:[1200,1250],kurua:[339,1188]},dmOf=(q,w)=>w&&q.dmw||q.dmg;
-for(const k in DMS)SK[k].dmg=100*DMS[k][0]/DMS[k][1];SK.kurua.dmw=100*444/1742;SK.agares.dmw=100*1250/1880;SK.muhi.dmw=100*644/1735;SK.kuruaw.dmg=100*1130/1915;SK.yuraw.dmg=100*330/1720;SK.karutaw.dmg=100*880/1784;SK.muhiw.dmg=100*1250/1735;SK.hariw.dmg=100*700/1691;SK.agaresw.dmg=100*750/1880;SK.lumeonw.dmg=100*1300/1576;SK.akiraw.dmg=100*1000/1846;SK.neigew.dmg=100*600/1437;SK.michaelw.dmg=100*670/1829;SK.aspaw.sh3=STS/9.942646785672618;SK.karmaw.dmg=100*280/1863;SK.takion.dmw=100*500/1798;SK.takionw.dmg=100*644/1798;SK.vistaw.dmg=100*700/1791;SK.elisw.heal=400/12.006259036795266;SK.elisw.shield=250/12.006259036795266;
+for(const k in DMS)SK[k].dmg=100*DMS[k][0]/DMS[k][1];SK.kurua.dmw=100*444/1742;SK.agares.dmw=100*1250/1880;SK.muhi.dmw=100*644/1735;SK.kuruaw.dmg=100*1130/1915;SK.yuraw.dmg=100*330/1720;SK.karutaw.dmg=100*880/1784;SK.muhiw.dmg=100*1250/1735;SK.hariw.dmg=100*700/1691;SK.agaresw.dmg=100*750/1880;SK.lumeonw.dmg=100*1300/1576;SK.akiraw.dmg=100*1000/1846;SK.neigew.dmg=100*600/1437;SK.michaelw.dmg=100*670/1829;SK.aspaw.sh3=STS/9.942646785672618;SK.karmaw.dmg=100*280/1863;SK.takion.dmw=100*500/1798;SK.takionw.dmg=100*644/1798;SK.vista.dmw=100*560/1791;SK.vistaw.dmg=100*600/1791;SK.elisw.heal=400/12.006259036795266;SK.elisw.shield=250/12.006259036795266;
 const PULL=100,MULTI=11,MPRICE=1000,IPULL=30,IMULTI=300; // 붉은 수정: 동료 1회 값, 묶음 횟수, 동료 묶음 값, 아이템 1회 값, 아이템 묶음 값
 /* ───────── 뽑기 연출: 뒤집힌 카드 → 하나씩 또는 한 번에 열기. 황금 카드 = 최대 5성 동료 / 5성 아이템, 보라 카드 = 4성 아이템 ───────── */
 const CPOS=[[50,17],[69,20],[88,33],[88,67],[69,80],[50,83],[31,80],[12,67],[12,33],[31,20],[50,50]];
