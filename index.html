@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:dark;--bone:#f3ecdc;--ink:#17161d;--panel:#1d1b25ee;--blue:#5fb2f5;--red:#ff7050;--me:var(--blue)}
 *{box-sizing:border-box;min-width:0}
-*{touch-action:pan-x pan-y}html,body{margin:0;height:100%;overflow:hidden;background:#0d0f1a;color:var(--bone);font:16px/1.55 'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+*{touch-action:pan-x pan-y;-webkit-touch-callout:none}html,body{margin:0;height:100%;overflow:hidden;background:#0d0f1a;color:var(--bone);font:16px/1.55 'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;word-break:keep-all}
 h1,h2,.name{font-family:'Song Myung','Nanum Myeongjo','Noto Serif CJK KR',serif;font-weight:400;margin:0}
 button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:6px}
 button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 24.7</div>
+  <div id="ver">시제품 24.8</div>
 </section>
 
 <style>
@@ -154,7 +154,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 #bnd{inset:0;max-width:none;background:linear-gradient(#070918b0,#0b0d24d0 60%,#070918f0),url(bg/s13.jpg) center/cover #0b0d24}
 #bnh{position:absolute;left:0;top:0;bottom:0;width:31cqw;overflow:hidden;pointer-events:none}#bnh img{position:absolute;max-width:none;filter:drop-shadow(0 0 14px #000a)}#bnh::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(#0a0d2400,#0a0d24e0)}
 #bnc{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:14px;width:calc(29cqw - 12px);padding:7px 12px;border-radius:12px;font-size:14px;line-height:1.4;word-break:keep-all;color:#fff;background:#0a0d24e0;box-shadow:inset 0 0 0 1.500px #ffd98a88}
-#bnm{position:absolute;top:60px;bottom:12px;left:max(31cqw,calc(env(safe-area-inset-left) + 22cqw));right:max(12px,env(safe-area-inset-right));display:grid;grid-template-rows:auto minmax(0,1fr);max-width:820px}
+#bdm{position:absolute;top:60px;bottom:12px;left:max(31cqw,calc(env(safe-area-inset-left) + 22cqw));right:max(12px,env(safe-area-inset-right));display:grid;grid-template-rows:auto minmax(0,1fr);max-width:820px}
 #bnt{display:flex;align-items:flex-end;gap:5px;padding:0 12px}#bnt>button:not(.gb){position:relative;min-width:104px;min-height:40px;padding:0 14px;border:0;border-radius:11px 11px 0 0;font-size:17px;color:#b9c3ea;background:linear-gradient(#1b2148,#10142f);box-shadow:inset 0 0 0 1.500px #ffffff22}#bnt>button.on:not(.gb){color:#fff;background:linear-gradient(#3b62c4,#1c2a63);box-shadow:inset 0 0 0 1.500px #9fc2ff}#bnt i{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:#e23a2c;box-shadow:0 0 0 2px #fff;color:#fff;font:700 12px/20px sans-serif;text-align:center}#bnt i[hidden]{display:none}#bnt .gb{margin:0 0 4px auto;min-height:36px;padding:0 14px;font-size:14.500px}
 #bnl{overflow:auto;padding:4px;border-radius:12px;background:#0c1130f0;box-shadow:inset 0 0 0 2px #e0b050,0 6px 20px #0008}
 .bnk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:0 12px 12px}.bnk h3{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:12px;margin:0 -12px 3px;padding:6px;font-size:18px;line-height:1.3;color:#fff;background:linear-gradient(90deg,#0000,#2b3a80 25% 75%,#0000)}.bnk h3::before,.bnk h3::after{content:'';width:9px;height:9px;rotate:45deg;background:var(--k);box-shadow:0 0 0 2px #0c1130,0 0 0 3px var(--k)}.bnk h3 em{font-style:normal;color:#ffe08a}
@@ -278,7 +278,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 <section id="bnd" class="ui" hidden>
   <div class="hbar"><button id="bnb" class="rb" aria-label="뒤로"><svg viewBox="0 0 24 24"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg></button><span class="name">인연</span><span id="bnf"></span><span id="bns"></span></div>
   <div id="bnh" aria-hidden="true"></div><div id="bnc"></div>
-  <div id="bnm"><div id="bnt"><button id="bt0">그룹</button><button id="bt1">인연<i id="bti" hidden></i></button><button id="bnv" class="gb">인연 효과 목록</button></div><div id="bnl"></div></div>
+  <div id="bdm"><div id="bnt"><button id="bt0">그룹</button><button id="bt1">인연<i id="bti" hidden></i></button><button id="bnv" class="gb">인연 효과 목록</button></div><div id="bnl"></div></div>
 </section>
 <section id="cw" class="ui" hidden>
   <div class="hbar"><button id="cwb" class="rb" aria-label="도감으로"><svg viewBox="0 0 24 24"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg></button><span class="name">내전</span><span id="cwn">도감 최대 강화 능력치 · 장비 없음</span></div>
@@ -372,7 +372,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 </section>
 <section id="frg" class="ui" hidden>
   <div class="top"><button id="fgb" aria-label="가방으로"><svg viewBox="0 0 24 24"><path d="M10 5 4 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg></button><span class="name">대장간</span><span class="gs"><span class="gem flw" aria-label="수정화"></span><span class="gem red" aria-label="붉은 수정"><svg viewBox="0 0 16 20" fill="#ff6a55" aria-hidden="true"><path d="M8 0 16 7 8 20 0 7Z"/></svg><span id="fred"></span></span><span class="gem" aria-label="푸른 수정"><svg viewBox="0 0 16 20" fill="#7cc8ff" aria-hidden="true"><path d="M8 0 16 7 8 20 0 7Z"/></svg><span id="fblu"></span></span></span></div>
-  <div class="mid"><div id="fgw"><img src="art/forge.jpg" alt="번개를 두 손에 두른, 흰 머리와 흰 사제복의 대장간 주인" loading="lazy"><div><b>대장간 주인</b><small id="fsy" aria-live="polite"></small></div></div>
+  <div class="mid"><div id="fgw"><img src="art/forge.jpg" alt="번개를 두 손에 두른, 흰 머리와 흰 사제복의 대장간 주인" loading="lazy"><div><b>대장간 주인</b><small id="fgsy" aria-live="polite"></small></div></div>
     <div id="fgm"><div id="fgt" role="tablist"></div><div id="fgl"></div></div>
     <div id="fgd"><button id="fgq">강화 확률</button><div id="fga"><div id="fgi"></div></div><b id="frs" aria-live="polite"></b><b id="fgn"></b><small id="fgk"></small><p id="fge"></p><div id="fgs"></div><div id="fgp"></div><button id="fgo" class="gb"></button></div></div>
 </section>
@@ -1897,11 +1897,23 @@ let acT=-1,acBad=0,acAt=0;const acNew=()=>{acAt=performance.now();acBad=0;acT=-1
 setInterval(acChk,500);addEventListener('pageshow',acBack);addEventListener('focus',acBack);
 const wake0=()=>{ac??=acNew();if(document.hidden)return;if(acBad>2&&performance.now()-acAt>3e3)acRe();else if(ac.state!='running')acOn()};
 for(const k of['pointerup','keydown','touchend'])addEventListener(k,wake0,true);
-/* 연달아 눌러도 화면이 확대되지 않게 한다. touch-action을 따르지 않는 아이폰에서는 두 번째 누름의 기본 동작을 막고 누름은 직접 전한다 */
-{let S0=null,L0=null;const O={capture:true,passive:false},stop=e=>{if(e.cancelable)e.preventDefault()};document.addEventListener('touchstart',e=>{const t=e.touches[0];S0=e.touches.length==1?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{capture:true,passive:true});
- document.addEventListener('touchend',e=>{const t=e.changedTouches[0],s=S0;S0=null;if(!s||e.touches.length||Math.hypot(t.clientX-s.x,t.clientY-s.y)>12||e.timeStamp-s.t>450){L0=null;return}const p=L0;L0={x:t.clientX,y:t.clientY,t:e.timeStamp};if(!p||L0.t-p.t>500||Math.hypot(L0.x-p.x,L0.y-p.y)>60||!e.cancelable||/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(e.target.tagName))return;
-  e.preventDefault();if(!e.target.closest?.(':disabled'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,detail:1,clientX:t.clientX,clientY:t.clientY}))},O);
- for(const k of['gesturestart','gesturechange','dblclick'])document.addEventListener(k,stop,O)}document.addEventListener('visibilitychange',()=>{if(!ac)return;acBad=0;acT=-1;if(document.hidden)try{ac.suspend()?.catch?.(()=>{})}catch{}else acBack()});
+/* 터치로 누르기. 아이폰 사파리는 손을 뗄 때 누름을 스스로 만들어 주는데, 손가락이 조금 밀리거나 스크롤 칸 위이거나 누르는 사이 화면이 바뀌면 그 누름을 버린다.
+   그래서 짧게 눌렀다 뗀 것(TAPD 안에서 움직이고 TAPT 안에 뗀 것)은 여기서 바로 click으로 전하고, 브라우저가 뒤늦게 만든 누름은 한 번만 막는다. 두 번 눌러 확대되는 것도 막힌다.
+   글 쓰는 칸, 링크, 파일 고르기와 빠르게 넘어가는 목록을 멈추려는 터치는 브라우저에 맡긴다 */
+{const TAPD=16,TAPT=600,O={capture:true,passive:false};let S=null,L=null,Q={t:-1e9,p:0,v:0};
+ document.addEventListener('scroll',e=>{const q=e.target,p=q.scrollTop===undefined?0:q.scrollTop+q.scrollLeft,t=performance.now();Q={t,q,p,v:q==Q.q?Math.abs(p-Q.p)/Math.max(8,t-Q.t):0}},{capture:true,passive:true});
+ const off=()=>{if(!S)return;S.el.removeEventListener('touchmove',move);S.el.removeEventListener('touchend',end);S.el.removeEventListener('touchcancel',off);S=null},
+  move=e=>{const t=e.touches[0];if(S&&t)S.m=Math.max(S.m,Math.hypot(t.clientX-S.x,t.clientY-S.y))},
+  end=e=>{const s=S,c=e.changedTouches[0];off();if(!s||e.touches.length||s.stop)return;if(Math.max(s.m,Math.hypot(c.clientX-s.x,c.clientY-s.y))>TAPD||performance.now()-s.t>TAPT)return;
+   const el=s.el.isConnected?s.el:document.elementFromPoint(s.x,s.y);if(!el||el.closest('input,textarea,select,video,label,a[href]'))return;
+   if(e.cancelable)e.preventDefault();L={t:performance.now(),x:s.x,y:s.y};const A=document.activeElement;if(A&&/^(INPUT|TEXTAREA)$/.test(A.tagName)&&!el.closest('.sbx'))A.blur();
+   if(!el.closest(':disabled'))el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,detail:1,clientX:s.x,clientY:s.y}))};
+ document.addEventListener('touchstart',e=>{off();if(e.touches.length!=1)return;const t=e.touches[0],n=performance.now();S={el:e.target,x:t.clientX,y:t.clientY,t:n,m:0,stop:n-Q.t<70&&Q.v>.25};S.el.addEventListener('touchmove',move,{passive:true});S.el.addEventListener('touchend',end,{passive:false});S.el.addEventListener('touchcancel',off)},{capture:true,passive:true});
+ addEventListener('click',e=>{if(e.isTrusted&&L&&performance.now()-L.t<700&&Math.hypot(e.clientX-L.x,e.clientY-L.y)<40){L=null;e.stopImmediatePropagation();e.preventDefault()}},true);
+ for(const k of['gesturestart','gesturechange','dblclick'])document.addEventListener(k,e=>{if(e.cancelable)e.preventDefault()},O);
+ /* 글자판이 닫힌 뒤 사파리가 화면을 밀어 둔 채로 두면 보이는 곳과 눌리는 곳이 어긋난다 */
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||''))return;if(scrollX||scrollY)scrollTo(0,0);fit()},120))}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;acBad=0;acT=-1;if(document.hidden)try{ac.suspend()?.catch?.(()=>{})}catch{}else acBack()});
 const hideAll=()=>{cwOff();for(const i of['cw','bnd','prp','mem','itm','twr','prf','soc','att','nbc','frg','mbx','dxd','vn','say','cho','title','lobby','sheet','btl','form','map','shop','bag','dex','duel','dun','m3'])show(i,false)};
 const lobby=()=>{mode='lobby';B=null;parts=[];hideAll();show('lobby');drawLobby();if(RM&&META.motion==null)askMotion()};
 const askMotion=async()=>{mode='choice';show('lobby',false);const k=await choose('스킬 연출을 켤까요?','이 기기는 동작 줄이기가 켜져 있어서 스킬 장면과 움직임이 나오지 않는다. 옵션에서 언제든 바꿀 수 있다.',[['b','켜기','이 게임에서만 움직임을 모두 켠다.'],['r','그대로 두기','움직임을 줄인 채로 한다.']]);META.motion=k==0;setMotion(META.motion);keep();lobby()};
@@ -2490,7 +2502,7 @@ let bview='pick';const bagView=v=>{bview=v;const b=$('bag').classList;b.toggle('
 const BSORT={in:'출전',star:'높은 등급',pow:'전투력',lv:'레벨'},bagList=()=>{const P=META.party,at=c=>P.indexOf(c)<0?9:P.indexOf(c),v=new Map(owned().map(c=>[c,{star:starOf(c)*10+CH[c].top||99,pow:powOf(c),lv:chLv(c)}])),k=BSORT[META.bsort]?META.bsort:'in',d=n=>(a,b)=>v.get(b)[n]-v.get(a)[n],A=d('star'),W=d('pow'),L=d('lv');return[...v.keys()].sort((a,b)=>(k=='in'?at(a)-at(b):d(k)(a,b))||A(a,b)||W(a,b)||L(a,b))};
 const bagSort=()=>{const w=el('div'),k=BSORT[META.bsort]?META.bsort:'in';w.id='bso';w.setAttribute('role','group');w.setAttribute('aria-label','캐릭터 정렬');w.append(el('span','','정렬'),...Object.entries(BSORT).map(([q,n])=>{const b=el('button',q==k?'on':'',n);b.setAttribute('aria-pressed',q==k);b.onclick=()=>{META.bsort=q;keep();tone(620,.15,'sine',.07);bagPick();$('bpk').scrollTop=0};return b}));const f=el('button','frgo');f.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11v3c3 0 5-1 7-3-.5 4-3 6-6 6.500V17h3v3H6v-3h3v-2.500C6 14 3.500 12 3 8M7 5l4-3M15 5l3-2"/></svg>대장간';f.onclick=()=>openForge();w.append(f);return w};
 const bagPick=()=>{const P=META.party,l=bagList().filter(c=>nameHit(SQ.bag,chName(c)));$('bpk').replaceChildren(bagSort(),...!l.length?[nohit()]:l.map(c=>{const i=P.indexOf(c),b=el('button','pk'+(i<0?'':' in'));b.append(chPic(c,1).firstChild,el('b','',chName(c)),el('em',awkOn(c)?'wks':'',CH[c].top?stars(c):''),el('small','',`레벨 ${chLv(c)}\n전투력 ${num(powOf(c))}`));if(i>=0)b.append(el('i','','출전'));b.onclick=()=>{bch=c;BG.r=.25;bagView('info');drawBag()};return b}))};
-const drawBag=()=>{if(!has(bch))bch='hero';const g=META.gear[bch]||{};drawFlw();$('bred').textContent=num(META.red);$('bblu').textContent=num(META.gem);bagInfo();bagPick();
+const drawBag=()=>{if(!has(bch))bch='hero';const g=META.gear[bch]||{};drawFlw();$('bred').textContent=num(META.red);$('bblu').textContent=num(META.gem);bagInfo();if(bview=='pick')bagPick();
   $('bsl').replaceChildren(...Object.entries(SLOTS).map(([k,[n,d]])=>{if(itemOf(g[k]))return itemBtn(g[k]);const b=el('button','it');b.innerHTML=svgOf(d);b.append(n);b.setAttribute('aria-label',n+' 칸, 비어 있음');b.onclick=()=>{const L=META.bag.filter(q=>ITEMS[q.i]?.slot==k&&!wearer(q.u));if(!L.length)sheet(`${n} 고르기`,()=>[row(`끼울 ${n}${n=='무기'||n=='투구'||n=='장신구'?'가':'이'} 없다`,'상점의 아이템 뽑기에서 얻을 수 있다. 같은 등급 세 개를 합성해도 나온다.','상점으로',()=>{stab='itm';openShop()})]);else sheet(`${n} 고르기`,()=>L.map(q=>row(ITEMS[q.i].n,itemText(ITEMS[q.i],q.l),'장착',()=>{equip(bch,q.u);keep();show('sheet',false);drawBag()})))};return b}));
   $('btb').replaceChildren(...[['all','전체','M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z'],['weapon','무기',SLOTS.weapon[1]],['armor','방어구',SLOTS.body[1]],['acc','장신구',SLOTS.acc[1]]].map(([k,n,d])=>{const b=el('button',btab==k?'on':'');b.innerHTML=svgOf(d);b.append(n);b.setAttribute('aria-pressed',btab==k);b.onclick=()=>{btab=k;drawBag()};return b}));
   $('bjw').replaceChildren(...[0,1,2].map(s=>{const q=jon(bch).find(q=>q.s==s),b=el('button','jw'+(q?'':' nil'));if(q){b.innerHTML=jart(q.i);if(q.l)b.append(el('b','','+'+q.l));b.setAttribute('aria-label',GEMS[q.i][1]+' +'+q.l);b.onclick=()=>jSheet(q)}else{b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 19 5l2.500 6L12 21.500 2.500 11 5 5zM2.500 11h19M8.500 11 12 21.500 15.500 11 12 2.500z"/></svg>';b.append('보석');b.setAttribute('aria-label',`보석 칸 ${s+1}, 비어 있음`);b.onclick=()=>jPick(s)}return b}));
@@ -2508,7 +2520,7 @@ let ftab='all',fsl=0,fkd='',fbk='pick',fbz=false;const fgsay=()=>{const n=jws().
   await new Promise(z=>setTimeout(z,calm?250:900));fbz=false;$('fgb').disabled=false;A.className=ok?'ok':'no';if(ok){bell();[523,784,1047].forEach((h,k)=>setTimeout(()=>tone(h,.7,'sine',.09),k*80))}else tone(150,.6,'sawtooth',.1,50);if(!$('frg').hidden)drawForge(ok?`성공이다! +${q.l}. 번개가 마음에 들어 하는군.`:'실패다. 수정화만 재가 됐군. 보석은 멀쩡하다.');$('frs').textContent=ok?`강화 성공! +${q.l}`:'강화 실패';$('frs').className=ok?'ok':'no'},
  drawForge=t=>{drawFlw();$('fred').textContent=num(META.red);$('fblu').textContent=num(META.gem);const K=Object.keys(GEMS),own=jws().filter(q=>ftab=='all'||GEMS[q.i][0]==ftab).sort((a,b)=>K.indexOf(a.i)-K.indexOf(b.i)||b.l-a.l||a.u-b.u);
   if(!jof(fsl)&&!fkd)fsl=own[0]?.u||0;const q=jof(fsl),kd=q?q.i:fkd||K.find(k=>ftab=='all'||GEMS[k][0]==ftab);
-  $('fsy').textContent=t||fgsay();
+  $('fgsy').textContent=t||fgsay();
   $('fgt').replaceChildren(...[['all','전체'],...Object.entries(JGRP).map(([k,g])=>[k,g[0].replace('파멸의 기사단','파멸')])].map(([k,n])=>{const b=el('button',k==ftab?'on':'',n);b.setAttribute('role','tab');b.setAttribute('aria-selected',k==ftab);b.onclick=()=>{ftab=k;fsl=0;fkd='';$('fgl').scrollTop=0;$('frs').textContent='';drawForge()};return b}));
   const y=$('fgl').scrollTop,have=new Set(jws().map(q=>q.i)),bt=(i,q)=>{const b=el('button','jw'+(q?'':' nil2')+(q?q.u==fsl?' on':'':i==kd&&!jof(fsl)?' on':''));b.innerHTML=jart(i);if(q?.l)b.append(el('b','','+'+q.l));if(q?.c){const p=chPic(q.c).firstChild;p.classList.add('jf');b.append(p)}b.append(el('small','',GEMS[i][1]));b.setAttribute('aria-label',`${GEMS[i][1]}${q?` +${q.l}`:', 아직 없음'}${q?.c?`, ${chName(q.c)} 장착 중`:''}`);b.onclick=()=>{if(fbz)return;fsl=q?.u||0;fkd=q?'':i;$('fga').className='';$('frs').textContent='';drawForge()};return b};
   $('fgl').replaceChildren(...own.map(q=>bt(q.i,q)),...K.filter(i=>!have.has(i)&&(ftab=='all'||GEMS[i][0]==ftab)).map(i=>bt(i)));$('fgl').scrollTop=y;
