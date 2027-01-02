@@ -25,9 +25,9 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 <canvas id="c" aria-label="푸른사제들 리버스 3D 화면"></canvas>
 
 <style>
-#title{inset:0;max-width:none;overflow:hidden;background:#070a1c url(title/sky.jpg) 75% 92%/cover}
+#title{inset:0;max-width:none;overflow:hidden;background:#0c1020}#tim{position:absolute;inset:0;overflow:hidden}#tim i{position:absolute;inset:0;background-size:cover;background-position:82% 16%;opacity:0;transition:opacity 1.8s ease-in-out;will-change:opacity,transform}#tim .on{opacity:1}#title.fall #tap span{text-shadow:0 0 12px #ff5a5a,0 1px 4px #000}
 #tcv,#tfx{position:absolute;inset:0;width:100%;height:100%;display:block}
-#title .sh{position:absolute;inset:0;background:linear-gradient(90deg,#0507145c,#05071400 46%),linear-gradient(0deg,#050714a6,#05071400 30%)}
+#title .sh{position:absolute;inset:0;background:linear-gradient(90deg,#05071470,#05071400 50%),linear-gradient(0deg,#05071499,#05071400 30%)}
 #tlg{position:absolute;left:1.6cqw;top:5cqh;width:min(45cqw,calc(66cqh*2.124));aspect-ratio:1247/587}#tlg img{width:100%;height:100%;display:block}
 #tlg i{position:absolute;inset:0;-webkit-mask:url(title/logo.webp) 0 0/100% 100%;mask:url(title/logo.webp) 0 0/100% 100%;background:linear-gradient(105deg,#fff0 42%,#fffc 50%,#fff0 58%) 130% 0/300% 100% no-repeat;animation:tsw 6s 1s infinite}
 @keyframes tsw{0%{background-position:130% 0}28%,100%{background-position:-60% 0}}
@@ -63,12 +63,12 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 </style>
 <div id="intro" role="img" aria-label="제작사 BONU WORLD"><small>제작사</small><b></b><hr></div>
 <section id="title" class="ui">
-  <canvas id="tcv" role="img" aria-label="은하수가 뜬 밤 바닷가에 등을 맞대고 앉아 하늘을 올려다보는, 붉은 장미를 꽂은 소녀와 푸른 장미를 꽂은 사제복 소년"></canvas><canvas id="tfx" aria-hidden="true"></canvas><div class="sh"></div>
+  <div id="tim" role="img" aria-label="빛나는 날개를 펼친 천사 미오레타와 붉은 날개의 타락 천사 미오레타가 번갈아 나타난다"><i></i><i></i></div><canvas id="tfx" aria-hidden="true"></canvas><div class="sh"></div>
   <h1 id="tlg"><img src="title/logo.webp" alt="푸른사제들 리버스"><i></i></h1>
   <div class="go" id="tgo" hidden><div class="who" id="twho"></div><button id="go"><svg viewBox="0 0 290 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M22 1h246l21 29-21 29H22L1 30z"/><path fill="url(#w-gold)" d="M24 3h242l19.500 27L266 57H24L4.500 30z"/><path fill="#0b1c46" d="M26 6h238l17 24-17 24H26L9 30z"/><path fill="url(#tbt)" d="M27 8h236l15.500 22L263 52H27L11.500 30z"/><path class="gl" fill="#bfe2ff" opacity=".5" d="M29 9h232l9 13H20z"/><path fill="url(#w-gold)" d="m18 30 7-7 7 7-7 7zM258 30l7-7 7 7-7 7z"/></svg><b>게임 시작</b></button></div>
   <button id="tap"><span>화면을 눌러 시작</span></button>
   <div class="tr"><button class="rb" id="tbg" aria-label="배경 음악 켜고 끄기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 20V6l12-3v14"/><circle cx="6.500" cy="20" r="2.800"/><circle cx="18.500" cy="17" r="2.800"/></svg></button><button class="rb" id="opt" aria-label="옵션"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="3.600"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5.200 5.200 8 8M18 18l2.800 2.800M20.800 5.200 18 8M8 18l-2.800 2.800"/></svg></button></div>
-  <div id="ver">시제품 28.4</div>
+  <div id="ver">시제품 28.5</div>
 </section>
 
 <style>
@@ -2011,42 +2011,22 @@ $('askf').onsubmit=e=>{e.preventDefault();const v=$('ni').value.trim().slice(0,8
 let topen=false;const drawT=()=>{show('tap',!topen);show('tgo',topen);$('title').classList.toggle('on',topen);$('twho').textContent=heroName?`${heroName} · 레벨 ${chLv('hero')}`:'새로운 이야기';drawTb()};
 $('tap').onclick=()=>{wake0();topen=true;bell();drawT();$('go').focus({preventScroll:true})};$('tbg').onclick=()=>{wake0();bgset(META.nobgm)};
 const title=()=>{mode='title';B=null;hideAll();if(muted!=META.mute)mute(META.mute);drawT();show('title')};
-/* ───────── 시작 화면의 움직이는 그림: 그림 한 장을 하늘·바다·인물 구역(m)과 흔들림 세기(w2)에 따라 움직인다. 처음에는 하늘에서 내려온다 ───────── */
-let TG=null;const tinit=()=>{TG={};const g=$('tcv').getContext('webgl',{antialias:false});if(!g)return;const im=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=u});
-  const mk=(t,src)=>{const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o};
-  Promise.all(['sky.jpg','m.png','w2.png'].map(n=>im('title/'+n))).then(L=>{const p=g.createProgram();g.attachShader(p,mk(g.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0,1);}'));
-    g.attachShader(p,mk(g.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D b,f,w;uniform vec4 c;uniform float t;
-float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.5);}
-float n(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(h(i),h(i+vec2(1,0)),q.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),q.x),q.y);}
-float m(vec2 p){return n(p)*.55+n(p*2.1+7.)*.3+n(p*4.3+3.)*.15;}
-void main(){const vec2 Z=vec2(2000.,1820.);vec2 P=c.xy+v*c.zw;float z=1.012+.010*sin(t*.2);P=(P-vec2(1250.,1500.))/z+vec2(1250.,1500.);
- vec3 M=texture2D(f,P/Z).rgb,e=texture2D(w,P/Z).rgb;float sky=M.b,sea=M.g,fig=M.r,br=sin(t*1.2);vec2 D=vec2(0.);
- D.x+=sin(t*1.15+P.y*.02+P.x*.008)*5.5*e.r+sin(t*.85+P.x*.013)*3.*e.b;D.y+=br*2.6*e.g+cos(t*.9+P.x*.014)*2.*e.b;
- float hg=smoothstep(230.,90.,distance(P,vec2(1155.,1100.))),hb=smoothstep(230.,90.,distance(P,vec2(1390.,1040.)));
- D.x+=hg*sin(t*.55)*2.2+hb*sin(t*.5+2.)*2.2;D.y+=(hg+hb)*br*1.4;
- float dp=clamp((P.y-1249.)/300.,0.,1.);
- D+=sea*vec2(sin(P.y*.11+t*1.3)*3.+sin(P.y*.05-t*.8+P.x*.006)*5.*dp,sin(P.x*.012+t*.9+P.y*.03)*(1.5+6.*dp));
- D+=sky*vec2(sin(t*.09)*7.,cos(t*.07)*4.)*smoothstep(0.,200.,1249.-P.y);
- vec2 Q=P+D;vec3 o=texture2D(b,Q/Z).rgb;float l=dot(o,vec3(.3,.5,.2));
- float tw=n(Q*.09+vec2(t*.9,-t*.7));o+=o*sky*smoothstep(.45,.85,l)*(tw*1.5-.75);
- float mw=m(vec2(Q.x*.004+t*.03,Q.y*.004-t*.02));o+=o*sky*mw*mw*.7*smoothstep(.12,.35,l);
- float gl=n(vec2(Q.x*.05+t*.7,Q.y*.22-t*1.6));o+=vec3(.5,.75,1.)*sea*smoothstep(.62,.95,gl)*(.10+.9*smoothstep(.3,.75,l))*.75;
- for(int k=0;k<2;k++){float T=t/7.+float(k)*.47,I=floor(T),q=fract(T)*7.;vec2 A=vec2(150.+h(vec2(I,float(k)+2.))*1500.,c.y+h(vec2(I,float(k)+5.))*c.w*.18),dr=normalize(vec2(k==0?1.:-1.,.42)),R=P-A-dr*q*900.;float a=dot(R,-dr),y=abs(dot(R,vec2(-dr.y,dr.x)));o+=vec3(.75,.9,1.)*step(0.,a)*smoothstep(260.,0.,a)*smoothstep(2.6,0.,y)*smoothstep(1.1,.5,q)*sky;}
- float mi=m(vec2(P.x*.0024-t*.03,P.y*.007));o=mix(o,vec3(.22,.38,.66),mi*mi*.45*smoothstep(150.,0.,abs(P.y-1262.))*(1.-fig));
- float g1=.5+.5*sin(t*1.5);o+=vec3(1.,.14,.1)*(smoothstep(26.,0.,distance(Q,vec2(1115.,1098.)))+smoothstep(20.,0.,distance(Q,vec2(1062.,1086.))))*.3*g1;o+=vec3(.15,.45,1.)*smoothstep(26.,0.,distance(Q,vec2(1442.,1036.)))*.35*(1.-g1);
- gl_FragColor=vec4(o,1.);}`));
-    g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');const al=g.getAttribLocation(p,'a');g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
-    L.forEach((i,k)=>{g.activeTexture(g.TEXTURE0+k);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,i);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b);g.uniform1i(g.getUniformLocation(p,'bfw'[k]),k)});
-    TG={g,c:g.getUniformLocation(p,'c'),t:g.getUniformLocation(p,'t')}}).catch(e=>{console.warn('시작 그림',e);$('title').style.backgroundImage='url(title/sky.jpg)'})};
-/* 꽃잎과 빛가루 */
+/* ───────── 시작 화면: 천사 미오레타(mi1)와 타락 천사 미오레타(mi2)가 TSW초마다 번갈아 나온다. 켤 때마다 먼저 나오는 쪽이 바뀐다 ───────── */
+const TSW=9,TIM=['title/mi1.jpg','title/mi2.jpg'];let TG=null;
+const tinit=()=>{let k=0;try{k=+localStorage.getItem('two-crosses-title')?1:0;localStorage.setItem('two-crosses-title',k?0:1)}catch(e){}TG={k,c:0,ok:[0,0],n:0};const go=q=>{const i=new Image;i.onload=i.onerror=e=>{const d=$('tim').children[q];if(e.type=='load'){d.style.backgroundImage=`url(${TIM[q]})`;TG.ok[q]=1}if(q==k)go(1-k);if(!TG.n){TG.n=1;tset(TG.ok[k]?k:1-k)}};i.src=TIM[q]};go(k)},
+ tset=k=>{TG.k=k;TG.c=0;[...$('tim').children].forEach((d,i)=>d.classList.toggle('on',i==k));$('title').classList.toggle('fall',k==1)};
+/* 깃털과 빛가루. 색은 지금 나온 미오레타를 따라 서서히 바뀐다(TM 0 천사, 1 타락 천사) */
+let TM=-1;
 const TP=Array.from({length:26},(_,i)=>({k:i%3==2?2:i%2,x:Math.random(),y:Math.random(),z:i>23?2.6:.5+Math.random()*.8,p:Math.random()*9,v:.5+Math.random()*.6}));let tlast=-1;
-const tdraw=(t,dt)=>{if(!TG)tinit();const w=$('title').offsetWidth,h=$('title').offsetHeight;if(!w||calm&&TG.done==w&&TG.g)return;const r=Math.min(devicePixelRatio||1,2,1700/w),X=Math.round(w*r),Y=Math.round(h*r);
-  for(const c of[$('tcv'),$('tfx')])if(c.width!=X||c.height!=Y){c.width=X;c.height=Y}
-  if(TG.g){const g=TG.g,A=w/h,I=2000/960,cw=2000*Math.min(1,A/I),ch=960*Math.min(1,I/A),k=calm?1:Math.min(1,(TG.b??=0,TG.b+=dt)/4.5),ez=1-(1-k)**3;g.viewport(0,0,X,Y);g.uniform4f(TG.c,(2000-cw)*.75,(860+(960-ch)*.35)*ez,cw,ch);g.uniform1f(TG.t,calm?1:t);g.drawArrays(g.TRIANGLES,0,3);TG.done=w}
+const tdraw=(t,dt)=>{if(!TG)tinit();const w=$('title').offsetWidth,h=$('title').offsetHeight;if(!w)return;
+  if(TG.n&&(TG.c+=dt)>TSW&&TG.ok[1-TG.k])tset(1-TG.k);TM=TM<0?TG.k:TM+Math.max(-dt/1.8,Math.min(dt/1.8,TG.k-TM));
+  if(calm){if(TG.done==w)return;TG.done=w}else{const l=$('tim').children;for(let i=0;i<2;i++)l[i].style.transform=`translate(${(Math.sin(t*.16+i*2)*.5).toFixed(3)}%,${(Math.sin(t*.21+i)*.5).toFixed(3)}%) scale(${(1.035+.018*Math.sin(t*.13+i*3)).toFixed(4)})`}
+  const r=Math.min(devicePixelRatio||1,2,1700/w),X=Math.round(w*r),Y=Math.round(h*r),cm=(a,b)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*TM))}`;
+  {const c=$('tfx');if(c.width!=X||c.height!=Y){c.width=X;c.height=Y}}
   const c=$('tfx').getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);if(calm)return;
   for(const p of TP){const u=p.k==2;p.y+=dt*(u?-.022:.05)*p.v*(p.z>2?2:1);p.x+=dt*(u?.004:-.022)*p.v*(p.z>2?1.8:1);if(p.y>1.08){p.y=-.08;p.x=.1+Math.random()}if(p.y<-.1)p.y=1.05;if(p.x<-.08)p.x=1.08;const x=(p.x+Math.sin(t*.7+p.p)*.018)*w,y=p.y*h,s=h*.017*p.z;
-    if(u){const a=.35+.35*Math.sin(t*1.7+p.p);c.globalAlpha=Math.max(0,a);const q=c.createRadialGradient(x,y,0,x,y,s);q.addColorStop(0,'#dff0ff');q.addColorStop(.3,'#7fbcff99');q.addColorStop(1,'#4a90ff00');c.fillStyle=q;c.fillRect(x-s,y-s,s*2,s*2);continue}
-    c.save();c.translate(x,y);c.rotate(t*.6*p.v+p.p);c.scale(1,.35+.65*Math.abs(Math.sin(t*.9*p.v+p.p)));c.globalAlpha=p.z>2?.5:.9;const q=c.createLinearGradient(0,-s,0,s);q.addColorStop(0,p.k?'#6d8dff':'#ff6a5a');q.addColorStop(1,p.k?'#1c2f9c':'#8c1218');c.fillStyle=q;c.beginPath();c.moveTo(0,s);c.bezierCurveTo(-s*1.1,s*.3,-s*.8,-s,-s*.12,-s*.8);c.quadraticCurveTo(0,-s*.55,s*.12,-s*.8);c.bezierCurveTo(s*.8,-s,s*1.1,s*.3,0,s);c.fill();c.restore()}c.globalAlpha=1};
+    if(u){const a=.35+.35*Math.sin(t*1.7+p.p);c.globalAlpha=Math.max(0,a);const q=c.createRadialGradient(x,y,0,x,y,s);q.addColorStop(0,cm([255,250,230],[255,210,210])+')');q.addColorStop(.3,cm([255,226,150],[255,70,90])+',.55)');q.addColorStop(1,cm([255,214,120],[200,20,50])+',0)');c.fillStyle=q;c.fillRect(x-s,y-s,s*2,s*2);continue}
+    c.save();c.translate(x,y);c.rotate(t*.6*p.v+p.p);c.scale(1,.35+.65*Math.abs(Math.sin(t*.9*p.v+p.p)));c.globalAlpha=p.z>2?.5:.9;const q=c.createLinearGradient(0,-s*1.5,0,s*1.5);q.addColorStop(0,cm([255,255,255],p.k?[255,90,100]:[90,10,24])+')');q.addColorStop(1,cm([214,222,246],p.k?[150,10,40]:[24,4,12])+')');c.fillStyle=q;c.beginPath();c.moveTo(0,s*1.6);c.bezierCurveTo(-s*.75,s*.7,-s*.62,-s*.9,s*.1,-s*1.6);c.bezierCurveTo(s*.7,-s*.7,s*.5,s*.8,0,s*1.6);c.fill();c.restore()}c.globalAlpha=1};
 /* ───────── 상점: 붉은 수정으로 동료 뽑기 ───────── */
 const allChars=()=>sheet('등장 동료와 확률',()=>[...[5,4,3].map(t=>{const l=GPOOL.filter(c=>CH[c].top==t);return row(`${t>4?'스페셜':'일반'} 동료 (최대 ${t}성) · ${GRATE[t]}%`,`${l.length}명, 한 명당 ${pct(rateOf(l[0]))}. 등급은 ${[1,2,3,4].filter(n=>srateOf(t,n)).map(n=>`${n}성 ${srateOf(t,n)}%`).join(' · ')}`)}),row('이미 있는 동료가 나오면',`가진 것보다 높은 등급이면 바로 그 등급으로 오른다. 아니면 나온 등급만큼 같은 카드가 쌓이고, 합성하면 한 장에 1성 오른다. 최대 등급을 이룬 스페셜 동료가 나오면 중복 카드가 한 장 쌓이고, 편성의 판매에서 수정화 ${SELLF}개로 바꿀 수 있다. 일반 동료의 남는 카드와 등급을 채우고 남는 카드는 한 장에 푸른 수정 ${EXTRA}개로 바뀐다. 5성은 합성으로만 오르고, ${MULTI}회 소환도 확률은 같다.`),...palGrid(GPOOL,c=>`최대 ${CH[c].top}성 · ${pct(rateOf(c))}`)]);
 /* 상점: 동료 소환과 무기(예전 장터)를 한곳에. 무기는 푸른 수정으로 산다 */
